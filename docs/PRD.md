@@ -61,7 +61,7 @@ Loont answers one question: **given everything I need to buy, what is the cheape
 - **Money:** free, no revenue plan yet. No paid services in v1.
 - **Accounts:** none. No Apple Developer account yet; simulator until a device check matters.
 - **Delivery:** direct merges to `main` in both Loont repositories are allowed (owner's instruction, 2026-10-30); the vault stays the documentation home.
-- **Name:** "Loont" is the working and repository name. A registered Benelux word mark LOONT (BOIP 1190864, 2009, classes 35, 41, 44, Zubaja B.V.) exists; class 35 covers price comparison services. The public App Store name is decided after the lawyer's view; fallback Kieswinkel. No App Store app is named Loont; `loont.app` is free, `loont.nl` is not.
+- **Name:** Loont stays the working and repository name (Roj's decision, 2026-10-30). A registered Benelux word mark LOONT (BOIP 1190864, 2009, classes 35, 41, 44, Zubaja B.V.) exists; class 35 covers price comparison services. The lawyer answers whether the public App Store name can be Loont before any release; Kieswinkel is the fallback. No App Store app is named Loont; `loont.app` is free, `loont.nl` is not.
 
 ---
 
@@ -157,7 +157,7 @@ Loont answers one question: **given everything I need to buy, what is the cheape
 
 1. **Licence:** what Supermarktscanner offers (chains, Aldi and Lidl, promotions, EANs, price). New lead: AH (Partnerize, since 2024), Jumbo.com (TradeTracker, since 2018) and Lidl NL (Awin, since Oct 2026) run affiliate programmes; a publisher account would show whether their product feeds carry grocery prices under written terms. Dirk and Aldi have none. Owner: Roj, track L.
 2. **Lawyer:** one-hour Dutch IP opinion on Databankenwet, contract terms, unfair competition and Apple 5.2.2 for the fallback options. Owner: Roj.
-3. **Name clearance:** done except the lawyer. Benelux mark LOONT exists in class 35 (see Constraints); ask the lawyer whether a grocery price app can carry the name, and register `loont.app` (free) meanwhile.
+3. **Name:** decided 2026-10-30: keep Loont as the working and repository name; the lawyer answers whether the public app name can be Loont before any release; Kieswinkel is the fallback. Registering `loont.app` (free) is Roj's call meanwhile.
 4. **Closed:** Aldi has no site terms of use (only in-store house rules); the AH terms PDF adds nothing beyond art. 14 and the app reverse-engineering clause. **Still open:** the AH Bonus non-member price (P1, needs promotion data anyway).
 5. **MapKit** matching of Dutch chain names: a command-line test returned nothing; test inside the app on the simulator.
 6. **Premise:** does a split ever beat the best single store by more than the trip cost? Answered by P0 item 13 before the app is built; if rarely, Loont is a "which store this week" advisor and the marketing changes.
