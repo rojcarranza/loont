@@ -3,9 +3,9 @@
 **App name:** Loont ("it pays off")
 **Owner:** Roj
 **Date:** 2026-10-30
-**Status:** Draft v1, for sign-off; wireframes agreed 2026-10-30 (see `Design - Loont`)
+**Status:** v1 signed off by Roj on 2026-10-30; wireframes agreed the same day (see `Design - Loont`)
 **Repositories:** `git@github.com:rojcarranza/loont` (iOS app), `git@github.com:rojcarranza/loont-backend.git` (price pipeline)
-**Companion docs:** `Idea.md` in the second-brain vault (market and technical research, sections 1 to 51), `docs/ux/DESIGN.md` (agreed wireframes) and `Technical Spec - Loont`
+**Companion docs:** `Idea.md` in the second-brain vault (market and technical research, sections 1 to 52), `docs/ux/DESIGN.md` (agreed wireframes) and `Technical Spec - Loont`
 
 ---
 
