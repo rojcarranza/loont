@@ -1,12 +1,11 @@
-
 # Loont, Product Requirements Document (PRD)
 
 **App name:** Loont ("it pays off")
 **Owner:** Roj
 **Date:** 2026-10-30
-**Status:** Draft v1, for sign-off
+**Status:** Draft v1, for sign-off; wireframes agreed 2026-10-30 (see `Design - Loont`)
 **Repositories:** `git@github.com:rojcarranza/loont` (iOS app), `git@github.com:rojcarranza/loont-backend.git` (price pipeline)
-**Companion docs:** [[Idea]] (market and technical research, sections 1 to 45), later `Design - Loont` (UX mocks) and `Technical Spec - Loont`
+**Companion docs:** `Idea.md` in the second-brain vault (market and technical research, sections 1 to 51), `docs/ux/DESIGN.md` (agreed wireframes) and `Technical Spec - Loont`
 
 ---
 
@@ -14,18 +13,19 @@
 
 Dutch grocery shoppers who want to pay less have to check several supermarket sites, cannot total a whole basket per chain, and cannot tell whether a second store is worth the extra trip. Existing apps (Spaartje, Mandje, Btrkoop, troli, GIGAgoedkoopste) answer "where is each product cheapest" and sell a savings percentage. None found models the cost of the trip or says "stay where you are".
 
-Loont answers one question: **given everything I need to buy, what is the cheapest practical way to shop, and does a split pay off?** It leads with the net cost (groceries plus travel and time) and gives an honest "dit loont niet" when the saving is not worth it.
+Loont answers one question: **given everything I need to buy, what is the cheapest practical way to shop, and does a split pay off?** It compares the whole basket per store, shows the extra distance and time of every option, and gives an honest "not worth it" when the saving is under the threshold the user set.
 
 ---
 
 ## 2. Goals
 
 - **One honest answer per list:** a recommendation with its reason, and "stay at X, a split saves only EUR Y" when that is the truth.
-- **Show the saving:** every recommendation shows the euro saving against the user's usual store, and the app keeps a monthly tally of followed recommendations.
+- **Show the saving, and insights:** every recommendation shows the euro saving against the user's usual store; an Insights home screen keeps the monthly tally of followed recommendations and says what the price data shows about the user's own lists.
+- **From verdict to purchase:** after a verdict the user goes on to buy, in the store with directions and a checklist, or online at the chain's own shop with the list handed over; Loont never takes a payment.
 - **Fresh, visible prices:** prices refresh automatically every day; every price shows its age; a stale chain is shown as stale, never as current.
 - **Trust in matches:** like-for-like products with a visible confidence, a brand lock, and no silent substitutes.
 - **Private and free:** no account, no ads, no data sale; lists live on the device and sync through the user's own iCloud.
-- **Dutch-first:** Dutch and English interface, Dutch product names, euro unit prices, essentials first.
+- **English only in v1, translations later:** the interface is written in English; Dutch and other languages come later as translations of externalised strings (Roj's choice at the wireframe review, 2026-10-30; the Dutch copy drafted in the wireframes is kept for that); product names stay as the chains sell them (Dutch) with an English hint where it helps; euro unit prices; essentials first.
 
 ---
 
@@ -56,7 +56,7 @@ Loont answers one question: **given everything I need to buy, what is the cheape
 
 - **Price data is the gating risk.** Jumbo and Dirk forbid scraping by contract; AH and Plus bar republishing beyond personal use; Apple guideline 5.2.2 requires permission to show third-party content. Target: a licensed feed (Supermarktscanner first). Checkjebon JSON is development-only and never ships publicly (Idea sections 16, 32 to 34).
 - **Six chains:** Albert Heijn, Jumbo, Dirk, Plus, Aldi (partial online assortment), Lidl (no online prices, a data gap).
-- **Platform:** native iOS, Swift 6, SwiftUI, iOS 17 minimum. Lists in SwiftData with the private CloudKit database (uniqueness enforced in code, relationships optional). The price catalogue is read-only and stays out of the synced store.
+- **Platform:** native iOS, Swift 6, SwiftUI, iOS 17 minimum. English is the development language; every user-facing string goes through String Catalogs so Dutch and later languages are translations. Lists in SwiftData with the private CloudKit database (uniqueness enforced in code, relationships optional). The price catalogue is read-only and stays out of the synced store.
 - **Backend:** a Swift command-line pipeline in `loont-backend`, scheduled daily on GitHub Actions (Linux), publishing a versioned catalogue file to static hosting. Near-zero running cost.
 - **Money:** free, no revenue plan yet. No paid services in v1.
 - **Accounts:** none. No Apple Developer account yet; simulator until a device check matters.
@@ -69,13 +69,15 @@ Loont answers one question: **given everything I need to buy, what is the cheape
 
 ### Shopper
 - As a shopper I build a list by searching products, set quantities, and reuse last week's list, so a new week takes a minute.
-- As a shopper I set my usual store and one to three locations (home, work), so recommendations are about stores I can actually reach.
+- As a shopper I set my usual store and leave from my current location or my home address, so recommendations are about stores I can actually reach.
 - As a shopper I ask "what should I do with this list" and get one recommendation with its reason, so I do not read a price table.
 - As a shopper I see "you save EUR 4.10 against Jumbo" on each recommendation and "saved this month: EUR 23" for the ones I followed, so I know the app is worth it.
 - As a shopper I get "stay at Jumbo, a split saves only EUR 1.20" when that is true, so I trust the yes when it comes.
 - As a shopper I lock a brand ("only this brand of coffee") and see match confidence, so a wrong match never costs me.
 - As a shopper I use the list in the aisle offline, with the last downloaded prices and their age, so weak reception in the store does not matter.
-- As a shopper I change the trip cost per km, my value of time, the minimum saving worth a trip, and the maximum number of stores, so the answer matches my life.
+- As a shopper I change the minimum saving worth a trip and the maximum number of stores, so the answer matches my life.
+- As a shopper, after a verdict I go on to buy: in the store with a tick-off checklist and directions, or online at the chain's own shop with my list handed over, so the saving turns into a purchase.
+- As a shopper I open the app on an Insights screen that shows what I saved and what the prices say about my lists (which store was cheapest for my weekly shop lately, how my usual store compares on my regulars), so the app is useful between shops too.
 
 ### Edge, empty and error states
 - A chain with no data (Lidl) shows "no price data" and never wins a recommendation.
@@ -94,21 +96,26 @@ Loont answers one question: **given everything I need to buy, what is the cheape
 2. **Matching:** normalised products (brand, type, size, unit, price per 100 g, litre or piece), match tiers (exact EAN, brand plus size, house-brand substitute, category generic), a visible confidence, a brand lock, never a silent substitute, never an invented price.
 3. **Daily catalogue:** a versioned catalogue built by the pipeline every day, with `generated_at` and per-chain `fetched_at`; the app downloads it in the background and shows the price age; a chain older than 48 hours is stale.
 4. **Swappable price source:** one `PriceSource` interface in the pipeline; swapping the source touches one adapter and the source selection; a non-licensed catalogue cannot be published to a public channel (a test proves both).
-5. **Stores near me:** one to three saved locations; nearest three to five candidate stores from MapKit; ETA and distance per store, cached, with a manual override and a straight-line fallback.
-6. **Net-cost model:** groceries after promotions plus travel cost (default EUR 0.25 per km by car, zero by bike or foot) plus time cost (default off) plus the user's threshold (default EUR 3); maximum stores per trip (default 2); exhaustive search over store combinations on device.
+5. **Stores near me:** the current location (auto-detected, on request) or a saved home address; nearest three to five candidate stores from MapKit; distance per store in km, cached, with a manual override and a straight-line fallback. No work location and no travel mode (removed on the owner's feedback, 2026-10-30).
+6. **Verdict model:** groceries after promotions per store and per allowed combination, compared with the usual store, judged against the user's threshold (default EUR 3) and the maximum stores per trip (default 2); the extra distance of every option is shown in km, never converted to euros from an outside figure; no travel mode, trip cost or time value in v1 (removed on the owner's feedback, 2026-10-30, to keep the product on grocery saving; the threshold stands in for what a trip costs the user); exhaustive search over store combinations on device.
 7. **Three strategies:** cheapest single store, cheapest combination, best within the store limit after extra costs; one recommendation with its reason.
-8. **Shown saving:** the euro saving against the usual store (never the most expensive store); "no saving to be had today" when staying put wins; a monthly and all-time tally counting only recommendations the user marked as followed; no percentage without the euro amount.
+8. **Shown saving:** the euro saving against the usual store (never the most expensive store); "no saving to be had today" when staying put wins; a monthly and all-time tally counting only recommendations the user marked as done on the Buy screen; no percentage without the euro amount.
 9. **Honest answers:** "stay at X" when the split does not clear the threshold; "not enough prices" when data is thin.
 10. **Offline:** the list and last catalogue usable without a connection.
 11. **Privacy:** no account, no server-side user data, private CloudKit only, no analytics beyond Apple's.
-12. **Languages:** Dutch and English.
+12. **Languages:** English only in v1; every user-facing string goes through String Catalogs so Dutch and further languages are a translation job, not a code change; the Settings language row shows English and says Dutch is coming.
 13. **Measured premise:** on real development data, about 200 staples give matched coverage per chain, the share of "stay at one store" answers, and the median saving of the best split, written to the backend docs before the app is built.
+14. **Insights home:** the home screen shows the saving this month, the latest verdict, the followed verdicts, the price age, and insights computed on the device from the catalogue and the user's own lists (which store was cheapest for a list over recent weeks, how the usual store compares on the user's regulars, notable price gaps on items in the lists); no data beyond the catalogue and the device.
+15. **Buy at the chosen store:** after a verdict, a Buy screen with the store's address, directions through Maps, and an offline tick-off checklist; where the chain sells groceries online (AH, Jumbo, Plus, Dirk; not Aldi or Lidl) a hand-off that opens the chain's own shop with the list, using product links where the catalogue has them; items the chain does not sell online are named; "Done" counts the saving in Insights; Loont never takes a payment or stores a card.
 
 ### Nice-to-have (P1), strong fast-follows
 - Promotions and card pricing (regular, promo, X+Y gratis, X voor Y, member-only, validity dates, "with card" and "without card" totals). Needs a source with promo fields; Checkjebon has none.
 - Add items by barcode (VisionKit) and from the share sheet; widgets; Siri and Shortcuts.
 - Unit-price view per item across chains.
 - Delivery as a comparison option (fees and minimum orders per chain).
+- Filling the chain's online basket directly, where a chain offers an API or affiliate deep links (track L).
+- Travel mode, trip cost per km and a value of time in the verdict (removed from v1 on the owner's feedback, 2026-10-30).
+- Dutch interface as the first translation (English only in v1, owner's choice, 2026-10-30).
 
 ### Future (P2), design for, do not build
 - Household sharing (CKShare; decides SwiftData versus Core Data plus CKSyncEngine).
@@ -126,6 +133,7 @@ Loont answers one question: **given everything I need to buy, what is the cheape
 - **App owns the decision:** `loont` holds the optimizer, the net-cost model, MapKit, lists and UI, and reads the catalogue read-only.
 - **Publish guard:** the pipeline refuses to publish an unlicensed catalogue to the public channel; development catalogues go to a private channel or are bundled in local builds only.
 - **Lidl:** absent from every catalogue until a licensed source covers it.
+- **Online hand-off:** the Buy screen opens the chain's own shop; product links come from the affiliate programmes found in research (AH on Partnerize, Jumbo on TradeTracker, Plus and Lidl on Awin) once Loont is accepted as a publisher, which also makes the hand-off a possible, honest revenue line. Track L.
 
 ---
 
@@ -163,8 +171,8 @@ Loont answers one question: **given everything I need to buy, what is the cheape
 | Phase | Outcome | Gate |
 |---|---|---|
 | 0. PRD | This document signed off | Roj's sign-off |
-| 1. UX mocks | Screens and flows mocked in Lavish, no real app, agreed with Roj | Design sign-off, written to `Design - Loont` |
+| 1. UX mocks | Done 2026-10-30: ten screens mocked in Lavish, agreed with Roj after three rounds, written to `Design - Loont` | Design sign-off (done) |
 | 2. Decision engine | `loont-backend`: `PriceCore`, Checkjebon development adapter, matching, measured premise report | Tests on real snapshots; report committed |
 | 3. Daily pipeline | Scheduled catalogue with staleness and the publish guard | Two real runs; guard tested |
-| 4. iOS app v1 | `loont`: lists, three strategies, recommendation, shown saving, offline | Full journey on the simulator |
+| 4. iOS app v1 | `loont`: Insights home, groceries lists, three strategies, verdict, Buy screen with store checklist and online hand-off, offline | Full journey on the simulator |
 | L. Licence and lawyer | Runs beside every phase from day one | Blocks public release only |
