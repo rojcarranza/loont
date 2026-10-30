@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en" data-theme="wireframe">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loont wireframes v1</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@5.5.19/daisyui.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@5.5.19/themes.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.2.4/dist/index.global.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :where(.grid, .flex) > * { min-width: 0; }
+  :where(p, h1, h2, h3, h4, li, dd, figcaption, td, th, .badge, .label) { overflow-wrap: anywhere; }
+  :where(img, svg, video, canvas, iframe) { max-width: 100%; height: auto; }
+  html, body { background: var(--color-base-100); color: var(--color-base-content); }
+  .screen { display: grid; grid-template-rows: auto 1fr; gap: .75rem; }
+  .phone { width: 100%; max-width: 330px; margin: 0 auto; border: 2px solid var(--color-base-content); border-radius: 28px; padding: 14px 12px 18px; background: var(--color-base-100); min-height: 580px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+  .statusbar { display: flex; justify-content: space-between; font-size: 11px; opacity: .7; padding: 0 6px; }
+  .navtitle { font-weight: 700; font-size: 17px; display: flex; justify-content: space-between; align-items: center; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 6px; border-bottom: 1px dashed var(--color-base-300); }
+  .row:last-child { border-bottom: 0; }
+  .box { border: 1.5px solid var(--color-base-content); border-radius: 10px; padding: 8px 10px; }
+  .muted { opacity: .65; }
+  .big { font-size: 26px; font-weight: 800; line-height: 1.1; }
+  .pill { border: 1.5px solid var(--color-base-content); border-radius: 999px; padding: 1px 8px; font-size: 11px; white-space: nowrap; }
+  .pill.on { background: var(--color-base-content); color: var(--color-base-100); }
+  .cta { margin-top: auto; }
+  .tabbar { display: flex; justify-content: space-around; border-top: 1.5px solid var(--color-base-content); padding-top: 8px; font-size: 11px; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--color-base-content); vertical-align: middle; }
+  .dot.full { background: var(--color-base-content); }
+  .dot.half { background: linear-gradient(90deg, var(--color-base-content) 50%, transparent 50%); }
+  figure svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
+  .nl { display: none; opacity: .55; font-style: italic; font-weight: 400; font-size: .86em; }
+  .nl::before { content: " · "; font-style: normal; }
+  body.nl-on .nl { display: inline; }
+  .big .nl { font-size: 13px; display: block; }
+  .big .nl::before { content: ""; }
+  .new { font-size: 10px; border: 1.5px solid var(--color-base-content); border-radius: 4px; padding: 0 4px; margin-left: 6px; vertical-align: middle; letter-spacing: .04em; }
+</style>
+</head>
+<body class="min-h-screen nl-on">
+<main class="mx-auto max-w-7xl p-5 lg:p-10 space-y-12">
+
+<header class="space-y-3">
+  <p class="badge badge-outline">Wireframes v1 · agreed 2026-10-30 after three rounds · low fidelity on purpose · English only in v1</p>
+  <h1 class="text-4xl font-bold">Loont: screens and flow before any code</h1>
+  <p class="max-w-3xl">Shape and words only, no colours, no type choices, no icons: the design system comes after, from the PRD. Each screen answers one question from the PRD. The app is <b>English only in v1</b>; Dutch comes later as a translation, and its draft copy is shown in small italics beside the English for that. Review by clicking any element to annotate it, or use the question under each screen; press <b>Send to Agent</b> when you are done.</p>
+  <label class="label cursor-pointer gap-2 text-sm"><input type="checkbox" class="toggle toggle-sm" checked onchange="document.body.classList.toggle('nl-on', this.checked)"> Show Dutch beside the English</label>
+  <div class="card card-border bg-base-100 max-w-3xl"><div class="card-body gap-1 py-3">
+    <h2 class="card-title text-base">Agreed on 2026-10-30</h2>
+    <p class="text-sm">Every screen and edge state was marked Keep. Choices: buying online as drawn; <b>English only in v1, Dutch later</b>; verdict first; three tabs; a saving counts on Done. The design document is <code>docs/ux/DESIGN.md</code>. What round 3 had changed:</p>
+    <ol class="list-decimal pl-5 text-sm space-y-1">
+      <li><b>Home is Insights.</b> The old Lists home and the Saved tab are merged into one Insights screen (2): the saving, followed verdicts, and what the price data says about your own lists. Lists moved to their own Groceries screen (3). Tabs are now Insights, Groceries, Settings.</li>
+      <li><b>Buy is a screen (7).</b> After a verdict you go on to buy: in the store with directions and a checklist, or online at the chain's own shop with your list handed over. Loont never takes a payment.</li>
+      <li><b>Set-up is two questions.</b> Work as a starting point is gone; home or your current location, auto-detected. The travel-mode question (bike, car, walk, transit) is gone from set-up and Settings; distances show in km.</li>
+    </ol>
+  </div></div>
+  <div class="stats stats-vertical sm:stats-horizontal shadow">
+    <div class="stat"><div class="stat-title">Screens</div><div class="stat-value">10</div><div class="stat-desc">plus 3 edge states</div></div>
+    <div class="stat"><div class="stat-title">Core question</div><div class="stat-value text-lg">Is it worth it?</div><div class="stat-desc">Loont het? · one answer per list</div></div>
+    <div class="stat"><div class="stat-title">Languages</div><div class="stat-value text-lg">EN only in v1</div><div class="stat-desc">Dutch later; its copy drafted here for that</div></div>
+  </div>
+</header>
+
+<section class="space-y-4">
+  <h2 class="text-2xl font-bold">The flow</h2>
+  <p class="max-w-3xl">One path, used every week: build the list, ask, get a verdict, buy, see the saving and the insights grow. Set-up happens once; settings sit beside the path.</p>
+  <figure class="rounded-box border border-base-content/20 p-4 bg-base-100">
+    <svg viewBox="0 0 1000 300" width="100%" role="img" aria-label="Flow: set-up once, then groceries to list to verdict to buy to insights, with settings and compare beside the verdict">
+      <title>Loont weekly flow</title>
+      <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"><rect x="30" y="40" width="150" height="70" rx="12"/><title>Set-up, once</title></g>
+      <text x="105" y="70" text-anchor="middle" font-size="16" fill="currentColor" font-weight="700">1 Set-up</text>
+      <text x="105" y="92" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">once: usual store, home</text>
+      <g fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="30" y="160" width="150" height="70" rx="12"><title>Groceries</title></rect>
+        <rect x="215" y="160" width="140" height="70" rx="12"><title>List</title></rect>
+        <rect x="390" y="160" width="170" height="70" rx="12" stroke-width="3.5"><title>Verdict</title></rect>
+        <rect x="595" y="160" width="150" height="70" rx="12"><title>Buy</title></rect>
+        <rect x="780" y="160" width="190" height="70" rx="12"><title>Insights</title></rect>
+        <rect x="365" y="40" width="220" height="60" rx="12" stroke-dasharray="6 4"><title>Settings</title></rect>
+        <rect x="365" y="245" width="220" height="45" rx="12" stroke-dasharray="6 4"><title>Compare per store, detail</title></rect>
+      </g>
+      <g fill="currentColor" font-size="16" font-weight="700" text-anchor="middle">
+        <text x="105" y="190">3 Groceries</text><text x="285" y="190">4 List</text><text x="475" y="190">5 Worth it?</text><text x="670" y="190">7 Buy</text><text x="875" y="190">2 Insights</text>
+        <text x="475" y="66">10 Settings</text><text x="475" y="273" font-size="13" font-weight="400">8 Compare per store, 9 item</text>
+      </g>
+      <g fill="currentColor" font-size="12" opacity=".7" text-anchor="middle">
+        <text x="105" y="212">your lists, reuse last week</text><text x="285" y="212">search, qty, lock brand</text><text x="475" y="212">one verdict and the saving</text><text x="670" y="212">in the store or online</text><text x="875" y="212">home: saving, what the data says</text>
+        <text x="475" y="86">threshold, max stores, language</text>
+      </g>
+      <g stroke="currentColor" stroke-width="2" fill="none" marker-end="url(#arr)">
+        <path d="M105,110 L105,158"/><path d="M180,195 L213,195"/><path d="M355,195 L388,195"/><path d="M560,195 L593,195"/><path d="M745,195 L778,195"/>
+        <path d="M475,100 L475,158" stroke-dasharray="4 4"/><path d="M475,230 L475,243" stroke-dasharray="4 4"/>
+      </g>
+      <path d="M875,230 C875,285 300,295 105,232" stroke="currentColor" stroke-width="1.5" fill="none" stroke-dasharray="3 5" marker-end="url(#arr)"/>
+      <text x="700" y="296" font-size="11" fill="currentColor" opacity=".6">next week: from Insights to Groceries</text>
+    </svg>
+    <figcaption class="text-sm opacity-70 mt-2">Solid boxes are the weekly path; dashed boxes are reached from the side. The thick box is the screen the app exists for. Insights is the home tab, so the week starts and ends there. Dutch names: Inzichten, Boodschappen, Lijst, Loont het?, Kopen, Instellingen, Vergelijk per winkel.</figcaption>
+  </figure>
+</section>
+
+<section class="space-y-6">
+  <h2 class="text-2xl font-bold">Screens</h2>
+  <div class="grid gap-10 md:grid-cols-2 xl:grid-cols-3">
+
+  <!-- 1 Set-up -->
+  <article class="screen" id="s1">
+    <div><h3 class="text-lg font-bold">1 · Set-up (once)</h3><p class="text-sm opacity-70">Two questions, then you are in. Both can change later in Settings. No account, no e-mail. Language follows the iPhone's language; it can be changed in Settings. Work and the travel-mode question are gone on your feedback.</p></div>
+    <div class="phone">
+      <div class="statusbar"><span>9:41</span><span>▮▮▮</span></div>
+      <div class="navtitle">Welcome to Loont<span class="nl">Welkom bij Loont</span></div>
+      <p class="muted">Loont tells you whether another supermarket, or an extra trip, is worth it.<span class="nl">Loont vertelt je of een andere supermarkt, of een extra ritje, de moeite waard is.</span></p>
+      <div class="box"><div class="muted" style="font-size:11px">Where do you usually shop?<span class="nl">Waar doe je nu meestal boodschappen?</span></div>
+        <div class="row"><span>Jumbo</span><span class="pill on">chosen</span></div>
+        <div class="row"><span>Albert Heijn</span><span class="pill">pick</span></div>
+        <div class="row"><span>Dirk · Plus · Aldi · Lidl</span><span class="pill">more</span></div></div>
+      <div class="box"><div class="muted" style="font-size:11px">Where do you leave from?<span class="nl">Vanaf waar vertrek je?</span></div>
+        <div class="row"><span>Use my current location<span class="nl">Gebruik mijn huidige locatie</span></span><span class="pill on">auto</span></div>
+        <div class="row"><span>Home · Keizersgracht 1<span class="nl">Thuis</span></span><span class="pill">set</span></div>
+        <div class="muted" style="font-size:11px;padding:4px 6px 0">Your location stays on your iPhone; it is only used to find stores near you.<span class="nl">Je locatie blijft op je iPhone; alleen om winkels in de buurt te vinden.</span></div></div>
+      <div class="cta"><button class="btn btn-block btn-neutral">Done<span class="nl">Klaar</span></button><p class="muted" style="text-align:center;font-size:11px;margin-top:6px">No account needed. Lists stay on your iPhone and in your own iCloud.<span class="nl">Geen account nodig. Lijsten blijven op je iPhone en in je eigen iCloud.</span></p></div>
+    </div>
+    <form data-lavish-question="s1-setup" class="mt-2 space-y-2" onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const v=f.get('v'); const n=f.get('n')||''; if(v) window.lavish.queuePrompt('Screen 1 Set-up: '+v+(n?'. Notes: '+n:''), {tag:'screen', text:'S1 '+v, element: event.currentTarget, data:{screen:'s1', verdict:v, notes:n}});">
+      <div class="flex flex-wrap gap-3 text-sm"><label><input type="radio" name="v" value="keep" class="radio radio-sm"> Keep</label><label><input type="radio" name="v" value="change" class="radio radio-sm"> Change</label><label><input type="radio" name="v" value="drop" class="radio radio-sm"> Drop</label></div>
+      <textarea name="n" class="textarea textarea-sm w-full" rows="2" placeholder="What should change?"></textarea>
+      <button type="submit" class="btn btn-sm btn-outline">Queue answer</button>
+    </form>
+  </article>
+
+  <!-- 2 Insights -->
+  <article class="screen" id="s2">
+    <div><h3 class="text-lg font-bold">2 · Insights (home)<span class="new">NEW</span></h3><p class="text-sm opacity-70">The home screen, on your feedback. What you asked for: see that the app pays off, plus what the price data says about your own lists. Everything here is computed on the iPhone from the daily prices and your lists; nothing else is collected.</p></div>
+    <div class="phone">
+      <div class="statusbar"><span>9:41</span><span>▮▮▮</span></div>
+      <div class="navtitle">Insights<span class="nl">Inzichten</span></div>
+      <div class="box"><div class="muted" style="font-size:11px">Saved this month<span class="nl">Deze maand bespaard</span></div><div class="big">€ 23.40</div><div class="muted" style="font-size:11px">4 verdicts followed · compared with Jumbo, your usual store<span class="nl">4 adviezen gevolgd · tegenover Jumbo, je gewone winkel</span></div></div>
+      <div class="muted" style="font-size:11px;padding:0 6px">What your lists say<span class="nl">Wat je lijsten zeggen</span></div>
+      <div class="row"><span>Dirk was cheapest for your weekly shop 3 of the last 4 weeks.<span class="nl">Dirk was 3 van de laatste 4 weken het goedkoopst voor je weekboodschappen.</span></span></div>
+      <div class="row"><span>Jumbo, your usual store, is cheapest for 2 of your 18 regulars.<span class="nl">Jumbo, je gewone winkel, is het goedkoopst voor 2 van je 18 vaste artikelen.</span></span></div>
+      <div class="row"><span>Peanut butter is € 0.40 cheaper at Dirk than at Jumbo this week.<span class="nl">Pindakaas is deze week € 0,40 goedkoper bij Dirk dan bij Jumbo.</span></span></div>
+      <div class="row"><div>Latest verdict · Weekly groceries<span class="nl">Laatste advies</span><div class="muted" style="font-size:11px">today</div></div><span class="pill on">Worth it: Dirk</span></div>
+      <div class="row"><span>All followed verdicts · since September € 41.15<span class="nl">Alle gevolgde adviezen</span></span><span class="pill">›</span></div>
+      <div class="muted" style="font-size:11px;padding:6px">Prices from today 06:10 · Lidl: no prices<span class="nl">Prijzen van vandaag 06:10 · Lidl: geen prijzen</span></div>
+      <div class="cta tabbar"><span><b>Insights</b></span><span>Groceries</span><span>Settings</span></div>
+    </div>
+    <form data-lavish-question="s2-insights" class="mt-2 space-y-2" onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const v=f.get('v'); const n=f.get('n')||''; if(v) window.lavish.queuePrompt('Screen 2 Insights: '+v+(n?'. Notes: '+n:''), {tag:'screen', text:'S2 '+v, element: event.currentTarget, data:{screen:'s2', verdict:v, notes:n}});">
+      <div class="flex flex-wrap gap-3 text-sm"><label><input type="radio" name="v" value="keep" class="radio radio-sm"> Keep</label><label><input type="radio" name="v" value="change" class="radio radio-sm"> Change</label><label><input type="radio" name="v" value="drop" class="radio radio-sm"> Drop</label></div>
+      <textarea name="n" class="textarea textarea-sm w-full" rows="2" placeholder="What should change? Which insights would you want here?"></textarea>
+      <button type="submit" class="btn btn-sm btn-outline">Queue answer</button>
+    </form>
+  </article>
+
+  <!-- 3 Groceries -->
+  <article class="screen" id="s3">
+    <div><h3 class="text-lg font-bold">3 · Groceries (your lists)</h3><p class="text-sm opacity-70">Where you set your list of groceries, on its own screen as you asked. One list per shopping trip: the weekly shop, a monthly stock-up of rice, oil and cleaning, a party. Each shows its last verdict. Reuse last week in one tap.</p></div>
+    <div class="phone">
+      <div class="statusbar"><span>9:41</span><span>▮▮▮</span></div>
+      <div class="navtitle"><span>Groceries<span class="nl">Boodschappen</span></span><span class="pill">+ New list</span></div>
+      <div class="row"><div><b>Weekly groceries</b><span class="nl">Weekboodschappen</span><div class="muted" style="font-size:11px">18 items · today</div></div><span class="pill on">Worth it: Dirk</span></div>
+      <div class="row"><div><b>Monthly stock-up</b><span class="nl">Maandvoorraad</span><div class="muted" style="font-size:11px">9 items · Saturday</div></div><span class="pill">Not worth it</span></div>
+      <div class="row"><div><b>Last week</b><span class="nl">Vorige week</span><div class="muted" style="font-size:11px">17 items</div></div><span class="pill">Reuse<span class="nl">Hergebruik</span></span></div>
+      <div class="muted" style="font-size:11px;padding:6px">Tap a list to edit it, then ask "Is it worth it?".<span class="nl">Tik op een lijst om te bewerken, vraag dan "Loont het?".</span></div>
+      <div class="cta tabbar"><span>Insights</span><span><b>Groceries</b></span><span>Settings</span></div>
+    </div>
+    <form data-lavish-question="s3-groceries" class="mt-2 space-y-2" onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const v=f.get('v'); const n=f.get('n')||''; if(v) window.lavish.queuePrompt('Screen 3 Groceries: '+v+(n?'. Notes: '+n:''), {tag:'screen', text:'S3 '+v, element: event.currentTarget, data:{screen:'s3', verdict:v, notes:n}});">
+      <div class="flex flex-wrap gap-3 text-sm"><label><input type="radio" name="v" value="keep" class="radio radio-sm"> Keep</label><label><input type="radio" name="v" value="change" class="radio radio-sm"> Change</label><label><input type="radio" name="v" value="drop" class="radio radio-sm"> Drop</label></div>
+      <textarea name="n" class="textarea textarea-sm w-full" rows="2" placeholder="What should change?"></textarea>
+      <button type="submit" class="btn btn-sm btn-outline">Queue answer</button>
+    </form>
+  </article>
+
+  <!-- 4 List -->
+  <article class="screen" id="s4">
+    <div><h3 class="text-lg font-bold">4 · List</h3><p class="text-sm opacity-70">Search, quantity, and a match dot per item: full = exact match everywhere, half = substitute somewhere, empty = not comparable. Lock a brand from the item. Product names stay as the chains sell them (Dutch), with an English hint where it helps.</p></div>
+    <div class="phone">
+      <div class="statusbar"><span>9:41</span><span>▮▮▮</span></div>
+      <div class="navtitle"><span>‹ Weekly groceries</span><span class="pill">Share<span class="nl">Deel</span></span></div>
+      <div class="box muted">🔍 Search a product, e.g. semi-skimmed milk<span class="nl">Zoek product, bv. halfvolle melk</span></div>
+      <div class="row"><span><span class="dot full"></span> Semi-skimmed milk 1 L<span class="nl">Halfvolle melk</span></span><span class="pill">2 ×</span></div>
+      <div class="row"><span><span class="dot full"></span> Bananas<span class="nl">Bananen</span></span><span class="pill">1 kg</span></div>
+      <div class="row"><span><span class="dot half"></span> Peanut butter 350 g <span class="pill">brand locked</span><span class="nl">Pindakaas · merk vast</span></span><span class="pill">1 ×</span></div>
+      <div class="row"><span><span class="dot full"></span> Eggs, 10<span class="nl">Eieren 10 st</span></span><span class="pill">1 ×</span></div>
+      <div class="row"><span><span class="dot"></span> Chicken breast 1 kg<span class="nl">Kipfilet</span></span><span class="pill">1 ×</span></div>
+      <div class="row"><span><span class="dot full"></span> Wholemeal bread<span class="nl">Brood volkoren</span></span><span class="pill">2 ×</span></div>
+      <div class="muted" style="font-size:11px;padding:4px 6px">18 items · 16 comparable · 1 substitute · 1 not<span class="nl">18 artikelen · 16 vergelijkbaar · 1 vervanger · 1 niet</span></div>
+      <div class="cta"><button class="btn btn-block btn-neutral">Is it worth it?<span class="nl">Loont het?</span></button></div>
+    </div>
+    <form data-lavish-question="s4-list" class="mt-2 space-y-2" onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const v=f.get('v'); const n=f.get('n')||''; if(v) window.lavish.queuePrompt('Screen 4 List: '+v+(n?'. Notes: '+n:''), {tag:'screen', text:'S4 '+v, element: event.currentTarget, data:{screen:'s4', verdict:v, notes:n}});">
+      <div class="flex flex-wrap gap-3 text-sm"><label><input type="radio" name="v" value="keep" class="radio radio-sm"> Keep</label><label><input type="radio" name="v" value="change" class="radio radio-sm"> Change</label><label><input type="radio" name="v" value="drop" class="radio radio-sm"> Drop</label></div>
+      <textarea name="n" class="textarea textarea-sm w-full" rows="2" placeholder="What should change?"></textarea>
+      <button type="submit" class="btn btn-sm btn-outline">Queue answer</button>
+    </form>
+  </article>
+
+  <!-- 5 Verdict yes -->
+  <article class="screen" id="s5">
+    <div><h3 class="text-lg font-bold">5 · Verdict: "Worth it"</h3><p class="text-sm opacity-70">The screen the app exists for. One verdict, the saving against your usual store, the reason, then the three strategies for those who want them. Price age always visible. Distances in km; no travel mode or trip cost, on your feedback.</p></div>
+    <div class="phone">
+      <div class="statusbar"><span>9:41</span><span>▮▮▮</span></div>
+      <div class="navtitle"><span>‹ Verdict<span class="nl">Advies</span></span><span class="muted" style="font-size:11px">prices 06:10</span></div>
+      <div class="box" style="border-width:2.5px"><div class="big">Worth it.<span class="nl">Dit loont.</span></div><div style="font-size:15px;margin-top:4px">Go to <b>Dirk</b> (Ferdinand Bolstraat).<span class="nl">Ga naar Dirk.</span></div><div class="muted" style="font-size:12px;margin-top:4px">You save <b>€ 4.10</b> compared with Jumbo, your usual store. 1.9 km from you.<span class="nl">Je bespaart € 4,10 tegenover Jumbo, je gewone winkel. 1,9 km van je vandaan.</span></div></div>
+      <div class="muted" style="font-size:11px;padding:0 4px">Why: 16 of 18 items are cheaper, chicken breast is not comparable there, and Dirk is 0.8 km further than Jumbo.<span class="nl">Waarom: 16 van 18 artikelen zijn goedkoper, kipfilet is er niet vergelijkbaar, en Dirk is 0,8 km verder dan Jumbo.</span></div>
+      <div class="box"><div class="row"><span>Everything at Dirk<span class="nl">Alles bij Dirk</span></span><span><b>€ 54.20</b></span></div><div class="row"><span>Everything at Jumbo (usual)<span class="nl">gewoon</span></span><span>€ 58.30</span></div><div class="row"><span>Dirk + Aldi, 2 stores<span class="nl">2 winkels</span></span><span>€ 52.90 <span class="muted">+ 2.1 km</span></span></div></div>
+      <div class="muted" style="font-size:11px;padding:0 4px">Splitting saves another € 1.30, under your € 3 threshold. Lidl: no prices.<span class="nl">Splitsen bespaart nog € 1,30, onder je grens van € 3. Lidl: geen prijzen.</span></div>
+      <div class="row"><span class="pill">Compare per store ›</span><span class="pill">Settings</span></div>
+      <div class="cta"><button class="btn btn-block btn-neutral">Follow this verdict ›<span class="nl">Dit advies volgen</span></button><p class="muted" style="text-align:center;font-size:11px;margin-top:6px">Next: buy in the store or online. Counts in Insights.<span class="nl">Dan: kopen in de winkel of online. Telt mee in Inzichten.</span></p></div>
+    </div>
+    <form data-lavish-question="s5-verdict-yes" class="mt-2 space-y-2" onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const v=f.get('v'); const n=f.get('n')||''; if(v) window.lavish.queuePrompt('Screen 5 Verdict yes: '+v+(n?'. Notes: '+n:''), {tag:'screen', text:'S5 '+v, element: event.currentTarget, data:{screen:'s5', verdict:v, notes:n}});">
+      <div class="flex flex-wrap gap-3 text-sm"><label><input type="radio" name="v" value="keep" class="radio radio-sm"> Keep</label><label><input type="radio" name="v" value="change" class="radio radio-sm"> Change</label><label><input type="radio" name="v" value="drop" class="radio radio-sm"> Drop</label></div>
+      <textarea name="n" class="textarea textarea-sm w-full" rows="2" placeholder="What should change?"></textarea>
+      <button type="submit" class="btn btn-sm btn-outline">Queue answer</button>
+    </form>
+  </article>
+
+  <!-- 6 Verdict no -->
+  <article class="screen" id="s6">
+    <div><h3 class="text-lg font-bold">6 · Verdict: "Not worth it"</h3><p class="text-sm opacity-70">The honest answer, said as plainly as the yes. Shows what a trip would have saved, that it is under the threshold the user set, and how much further it is. No euro value is put on the trip: the threshold is where the user says what a trip is worth to them.</p></div>
+    <div class="phone">
+      <div class="statusbar"><span>9:41</span><span>▮▮▮</span></div>
+      <div class="navtitle"><span>‹ Verdict<span class="nl">Advies</span></span><span class="muted" style="font-size:11px">prices 06:10</span></div>
+      <div class="box" style="border-width:2.5px"><div class="big">Not worth it.<span class="nl">Dit loont niet.</span></div><div style="font-size:15px;margin-top:4px">Stay with <b>Jumbo</b>.<span class="nl">Blijf bij Jumbo.</span></div><div class="muted" style="font-size:12px;margin-top:4px">The cheapest other store (Dirk) is € 1.20 less, under your € 3 threshold, and 3.4 km further.<span class="nl">De goedkoopste andere winkel (Dirk) scheelt € 1,20, onder je grens van € 3, en is 3,4 km verder.</span></div></div>
+      <div class="muted" style="font-size:11px;padding:0 4px">No saving worth a trip today. Change your threshold in Settings.<span class="nl">Geen besparing die een ritje waard is. Pas je grens aan in Instellingen.</span></div>
+      <div class="box"><div class="row"><span>Everything at Jumbo (usual)</span><span><b>€ 41.60</b></span></div><div class="row"><span>Everything at Dirk</span><span>€ 40.40 <span class="muted">+ 3.4 km</span></span></div><div class="row"><span>Jumbo + Dirk</span><span>€ 39.90 <span class="muted">+ 3.4 km</span></span></div></div>
+      <div class="row"><span class="pill">Compare per store ›</span></div>
+      <div class="cta"><button class="btn btn-block btn-outline">Buy at Jumbo ›<span class="nl">Kopen bij Jumbo</span></button><p class="muted" style="text-align:center;font-size:11px;margin-top:6px">Does not count as a saving in Insights<span class="nl">Telt niet als besparing in Inzichten</span></p></div>
+    </div>
+    <form data-lavish-question="s6-verdict-no" class="mt-2 space-y-2" onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const v=f.get('v'); const n=f.get('n')||''; if(v) window.lavish.queuePrompt('Screen 6 Verdict no: '+v+(n?'. Notes: '+n:''), {tag:'screen', text:'S6 '+v, element: event.currentTarget, data:{screen:'s6', verdict:v, notes:n}});">
+      <div class="flex flex-wrap gap-3 text-sm"><label><input type="radio" name="v" value="keep" class="radio radio-sm"> Keep</label><label><input type="radio" name="v" value="change" class="radio radio-sm"> Change</label><label><input type="radio" name="v" value="drop" class="radio radio-sm"> Drop</label></div>
+      <textarea name="n" class="textarea textarea-sm w-full" rows="2" placeholder="What should change?"></textarea>
+      <button type="submit" class="btn btn-sm btn-outline">Queue answer</button>
+    </form>
+  </article>
+
+  <!-- 7 Buy -->
+  <article class="screen" id="s7">
+    <div><h3 class="text-lg font-bold">7 · Buy at the chosen store<span class="new">NEW</span></h3><p class="text-sm opacity-70">The missing feature you named: after the verdict, go on to buy. In the store: directions and a tick-off checklist that works offline. Online: the chain's own shop opens with your list, where the chain sells online (AH, Jumbo, Plus, Dirk; Aldi and Lidl do not sell groceries online). Loont never takes a payment and never stores a card.</p></div>
+    <div class="phone">
+      <div class="statusbar"><span>9:41</span><span>▮▮▮</span></div>
+      <div class="navtitle"><span>‹ Buy at Dirk<span class="nl">Kopen bij Dirk</span></span></div>
+      <div class="muted" style="font-size:11px;padding:0 6px">Weekly groceries · 18 items · you save € 4.10 compared with Jumbo<span class="nl">Weekboodschappen · 18 artikelen · je bespaart € 4,10</span></div>
+      <div class="muted" style="font-size:11px;padding:6px 6px 0">In the store<span class="nl">In de winkel</span></div>
+      <div class="box"><div><b>Dirk</b> Ferdinand Bolstraat 1<div class="muted" style="font-size:11px">1.9 km · open until 21:00<span class="nl">open tot 21:00</span></div></div>
+        <div class="row" style="padding-top:8px"><span class="pill">Open in Maps<span class="nl">Open in Kaarten</span></span><span class="pill on">Start checklist<span class="nl">Afvinklijst</span></span></div>
+        <div class="muted" style="font-size:11px;padding:4px 0 0">Tick items off in the aisle; works without reception.<span class="nl">Vink af in het gangpad; werkt zonder bereik.</span></div></div>
+      <div class="muted" style="font-size:11px;padding:6px 6px 0">Online<span class="nl">Online</span></div>
+      <div class="box"><div><b>dirk.nl</b><div class="muted" style="font-size:11px">16 of 18 items available online · delivery or pick-up<span class="nl">16 van 18 artikelen online · bezorgen of afhalen</span></div></div>
+        <div class="row" style="padding-top:8px"><span class="pill on">Open dirk.nl with my list<span class="nl">Open dirk.nl met mijn lijst</span></span></div>
+        <div class="muted" style="font-size:11px;padding:4px 0 0">Opens Dirk's own shop; you pay there. Chicken breast and eggs are not sold online at Dirk: buy those in store.<span class="nl">Opent de winkel van Dirk zelf; je betaalt daar.</span></div></div>
+      <div class="muted" style="font-size:11px;padding:4px 6px">Loont never takes a payment or stores a card.<span class="nl">Loont neemt nooit een betaling aan en bewaart geen kaart.</span></div>
+      <div class="cta"><button class="btn btn-block btn-neutral">Done, I bought at Dirk<span class="nl">Klaar, gekocht bij Dirk</span></button><p class="muted" style="text-align:center;font-size:11px;margin-top:6px">Counts € 4.10 in Insights<span class="nl">Telt € 4,10 mee in Inzichten</span></p></div>
+    </div>
+    <form data-lavish-question="s7-buy" class="mt-2 space-y-2" onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const v=f.get('v'); const n=f.get('n')||''; if(v) window.lavish.queuePrompt('Screen 7 Buy: '+v+(n?'. Notes: '+n:''), {tag:'screen', text:'S7 '+v, element: event.currentTarget, data:{screen:'s7', verdict:v, notes:n}});">
+      <div class="flex flex-wrap gap-3 text-sm"><label><input type="radio" name="v" value="keep" class="radio radio-sm"> Keep</label><label><input type="radio" name="v" value="change" class="radio radio-sm"> Change</label><label><input type="radio" name="v" value="drop" class="radio radio-sm"> Drop</label></div>
+      <textarea name="n" class="textarea textarea-sm w-full" rows="2" placeholder="What should change?"></textarea>
+      <button type="submit" class="btn btn-sm btn-outline">Queue answer</button>
+    </form>
+  </article>
+
+  <!-- 8 Compare per store -->
+  <article class="screen" id="s8">
+    <div><h3 class="text-lg font-bold">8 · Compare per store</h3><p class="text-sm opacity-70">For the reader who wants the table. Partial totals are marked, missing chains say why, distance sits next to the price.</p></div>
+    <div class="phone">
+      <div class="statusbar"><span>9:41</span><span>▮▮▮</span></div>
+      <div class="navtitle"><span>‹ Per store<span class="nl">Per winkel</span></span><span class="muted" style="font-size:11px">18 items</span></div>
+      <div class="row"><div><b>Dirk</b> <span class="pill on">verdict</span><div class="muted" style="font-size:11px">17 of 18 · 1.9 km</div></div><b>€ 54.20</b></div>
+      <div class="row"><div><b>Aldi</b><div class="muted" style="font-size:11px">14 of 18 · partly online · 2.7 km</div></div><span>€ 51.10*</span></div>
+      <div class="row"><div><b>Jumbo</b> <span class="pill">usual</span><div class="muted" style="font-size:11px">18 of 18 · 1.1 km</div></div><span>€ 58.30</span></div>
+      <div class="row"><div><b>Albert Heijn</b><div class="muted" style="font-size:11px">18 of 18 · 1.4 km</div></div><span>€ 61.05</span></div>
+      <div class="row"><div><b>Plus</b><div class="muted" style="font-size:11px">16 of 18 · 4.5 km</div></div><span>€ 57.80*</span></div>
+      <div class="row"><div><b>Lidl</b><div class="muted" style="font-size:11px">no prices available<span class="nl">geen prijzen beschikbaar</span></div></div><span class="muted">—</span></div>
+      <div class="muted" style="font-size:11px;padding:4px 6px">* incomplete: not every item comparable. Prices from today 06:10; Plus from yesterday.<span class="nl">* onvolledig: niet alle artikelen vergelijkbaar.</span></div>
+      <div class="cta"><div class="row"><span class="pill">Per item ›</span><span class="pill">Full totals only<span class="nl">Alleen volledige totalen</span></span></div></div>
+    </div>
+    <form data-lavish-question="s8-compare" class="mt-2 space-y-2" onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const v=f.get('v'); const n=f.get('n')||''; if(v) window.lavish.queuePrompt('Screen 8 Compare per store: '+v+(n?'. Notes: '+n:''), {tag:'screen', text:'S8 '+v, element: event.currentTarget, data:{screen:'s8', verdict:v, notes:n}});">
+      <div class="flex flex-wrap gap-3 text-sm"><label><input type="radio" name="v" value="keep" class="radio radio-sm"> Keep</label><label><input type="radio" name="v" value="change" class="radio radio-sm"> Change</label><label><input type="radio" name="v" value="drop" class="radio radio-sm"> Drop</label></div>
+      <textarea name="n" class="textarea textarea-sm w-full" rows="2" placeholder="What should change?"></textarea>
+      <button type="submit" class="btn btn-sm btn-outline">Queue answer</button>
+    </form>
+  </article>
+
+  <!-- 9 Item match -->
+  <article class="screen" id="s9">
+    <div><h3 class="text-lg font-bold">9 · Item: the match per store</h3><p class="text-sm opacity-70">Trust lives here. What was matched at each chain, how sure we are, unit price, and the brand lock. A substitute is never silent.</p></div>
+    <div class="phone">
+      <div class="statusbar"><span>9:41</span><span>▮▮▮</span></div>
+      <div class="navtitle"><span>‹ Peanut butter 350 g<span class="nl">Pindakaas</span></span></div>
+      <div class="row"><span>This brand only (Calvé)<span class="nl">Alleen dit merk</span></span><span class="pill on">on</span></div>
+      <div class="row"><div><b>Jumbo</b><div class="muted" style="font-size:11px">Calvé pindakaas 350 g · exact</div></div><div style="text-align:right">€ 3.19<div class="muted" style="font-size:11px">€ 0.91 / 100 g</div></div></div>
+      <div class="row"><div><b>Dirk</b><div class="muted" style="font-size:11px">Calvé pindakaas 350 g · exact</div></div><div style="text-align:right">€ 2.89<div class="muted" style="font-size:11px">€ 0.83 / 100 g</div></div></div>
+      <div class="row"><div><b>Albert Heijn</b><div class="muted" style="font-size:11px">Calvé pindakaas 350 g · exact</div></div><div style="text-align:right">€ 3.29<div class="muted" style="font-size:11px">€ 0.94 / 100 g</div></div></div>
+      <div class="row"><div><b>Aldi</b><div class="muted" style="font-size:11px">store brand 350 g · <span class="pill">substitute</span> · excluded by the brand lock<span class="nl">huismerk · vervanger · uitgesloten door merkslot</span></div></div><div style="text-align:right" class="muted">€ 1.99</div></div>
+      <div class="row"><div><b>Plus</b><div class="muted" style="font-size:11px">not found · not comparable<span class="nl">niet gevonden · niet vergelijkbaar</span></div></div><span class="muted">—</span></div>
+      <div class="muted" style="font-size:11px;padding:4px 6px">Confidence: high at Jumbo, Dirk, AH (same barcode). Prices from today 06:10.<span class="nl">Zekerheid: hoog (zelfde EAN).</span></div>
+      <div class="cta"><div class="row"><span class="pill">Choose another product<span class="nl">Ander product kiezen</span></span><span class="pill">Remove<span class="nl">Uit lijst</span></span></div></div>
+    </div>
+    <form data-lavish-question="s9-item" class="mt-2 space-y-2" onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const v=f.get('v'); const n=f.get('n')||''; if(v) window.lavish.queuePrompt('Screen 9 Item match: '+v+(n?'. Notes: '+n:''), {tag:'screen', text:'S9 '+v, element: event.currentTarget, data:{screen:'s9', verdict:v, notes:n}});">
+      <div class="flex flex-wrap gap-3 text-sm"><label><input type="radio" name="v" value="keep" class="radio radio-sm"> Keep</label><label><input type="radio" name="v" value="change" class="radio radio-sm"> Change</label><label><input type="radio" name="v" value="drop" class="radio radio-sm"> Drop</label></div>
+      <textarea name="n" class="textarea textarea-sm w-full" rows="2" placeholder="What should change?"></textarea>
+      <button type="submit" class="btn btn-sm btn-outline">Queue answer</button>
+    </form>
+  </article>
+
+  <!-- 10 Settings -->
+  <article class="screen" id="s10">
+    <div><h3 class="text-lg font-bold">10 · Settings</h3><p class="text-sm opacity-70">Every number the verdict uses is the user's own; nothing is fetched from outside. Defaults: threshold € 3, at most 2 stores. Travel mode, car cost and time value are gone on your feedback. Language lives here too.</p></div>
+    <div class="phone">
+      <div class="statusbar"><span>9:41</span><span>▮▮▮</span></div>
+      <div class="navtitle">Settings<span class="nl">Instellingen</span></div>
+      <div class="muted" style="font-size:11px;padding:0 6px">Stores<span class="nl">Winkels</span></div>
+      <div class="row"><span>Usual store<span class="nl">Gewone winkel</span></span><span class="pill">Jumbo ›</span></div>
+      <div class="row"><span>Where you leave from<span class="nl">Vanaf waar je vertrekt</span></span><span class="pill">Current location ›</span></div>
+      <div class="row"><span>Home address<span class="nl">Thuisadres</span></span><span class="pill">Keizersgracht 1 ›</span></div>
+      <div class="row"><span>Stores near you<span class="nl">Winkels in de buurt</span></span><span class="pill">5 found ›</span></div>
+      <div class="muted" style="font-size:11px;padding:0 6px">When a trip is worth it<span class="nl">Wanneer een ritje loont</span></div>
+      <div class="row"><span>Worth it from<span class="nl">Pas de moeite vanaf</span></span><span class="pill">€ 3.00</span></div>
+      <div class="row"><span>Max stores per trip<span class="nl">Maximaal winkels per keer</span></span><span class="pill">2</span></div>
+      <div class="muted" style="font-size:11px;padding:0 6px">App</div>
+      <div class="row"><span>Language<span class="nl">Taal</span></span><span class="pill">English · Dutch coming ›</span></div>
+      <div class="row"><span>Loyalty cards (later)<span class="nl">Klantenkaarten</span></span><span class="muted">—</span></div>
+      <div class="row"><span>About prices and sources<span class="nl">Over prijzen en bronnen</span></span><span class="pill">›</span></div>
+      <div class="cta tabbar"><span>Insights</span><span>Groceries</span><span><b>Settings</b></span></div>
+    </div>
+    <form data-lavish-question="s10-settings" class="mt-2 space-y-2" onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const v=f.get('v'); const n=f.get('n')||''; if(v) window.lavish.queuePrompt('Screen 10 Settings: '+v+(n?'. Notes: '+n:''), {tag:'screen', text:'S10 '+v, element: event.currentTarget, data:{screen:'s10', verdict:v, notes:n}});">
+      <div class="flex flex-wrap gap-3 text-sm"><label><input type="radio" name="v" value="keep" class="radio radio-sm"> Keep</label><label><input type="radio" name="v" value="change" class="radio radio-sm"> Change</label><label><input type="radio" name="v" value="drop" class="radio radio-sm"> Drop</label></div>
+      <textarea name="n" class="textarea textarea-sm w-full" rows="2" placeholder="What should change?"></textarea>
+      <button type="submit" class="btn btn-sm btn-outline">Queue answer</button>
+    </form>
+  </article>
+  </div>
+</section>
+
+<section class="space-y-4">
+  <h2 class="text-2xl font-bold">Edge states</h2>
+  <p class="max-w-3xl">The honest-answer rule applies to empty and broken states too. These are the three the PRD names; each is a card inside the verdict or list screen, not a separate screen.</p>
+  <div class="grid gap-4 md:grid-cols-3">
+    <div class="card card-border bg-base-100"><div class="card-body"><h3 class="card-title text-base">No prices yet<span class="nl">Nog geen prijzen</span></h3><p class="text-sm">Your list works. For a verdict Loont needs to fetch prices once: connect to the internet.<span class="nl">Je lijst werkt. Voor een advies moet Loont één keer prijzen ophalen.</span></p><button class="btn btn-sm btn-outline">Fetch now<span class="nl">Nu ophalen</span></button></div></div>
+    <div class="card card-border bg-base-100"><div class="card-body"><h3 class="card-title text-base">Prices out of date<span class="nl">Prijzen verouderd</span></h3><p class="text-sm">Plus is from 3 days ago and is left out. Verdict based on 4 stores. <span class="badge badge-outline badge-sm">stale</span><span class="nl">Plus is van 3 dagen geleden en telt niet mee.</span></p></div></div>
+    <div class="card card-border bg-base-100"><div class="card-body"><h3 class="card-title text-base">Too few to compare<span class="nl">Te weinig om te vergelijken</span></h3><p class="text-sm">Only 5 of 18 items are comparable. No verdict, rather than a guess. See which items are missing.<span class="nl">Maar 5 van 18 artikelen zijn vergelijkbaar. Geen advies, liever dan gokken.</span></p><button class="btn btn-sm btn-outline">Per item</button></div></div>
+  </div>
+  <form data-lavish-question="edge-states" class="mt-2 space-y-2 max-w-xl" onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const v=f.get('v'); const n=f.get('n')||''; if(v) window.lavish.queuePrompt('Edge states: '+v+(n?'. Notes: '+n:''), {tag:'screen', text:'Edge '+v, element: event.currentTarget, data:{screen:'edge', verdict:v, notes:n}});">
+    <div class="flex flex-wrap gap-3 text-sm"><label><input type="radio" name="v" value="keep" class="radio radio-sm"> Keep</label><label><input type="radio" name="v" value="change" class="radio radio-sm"> Change</label></div>
+    <textarea name="n" class="textarea textarea-sm w-full" rows="2" placeholder="What should change?"></textarea>
+    <button type="submit" class="btn btn-sm btn-outline">Queue answer</button>
+  </form>
+</section>
+
+<section class="space-y-4">
+  <h2 class="text-2xl font-bold">Five choices the screens make for you</h2>
+  <p class="max-w-3xl">Each could go another way. Pick, or annotate the screen itself.</p>
+  <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+    <form data-lavish-question="q-online" class="card card-border bg-base-100" onsubmit="event.preventDefault(); const v=new FormData(event.currentTarget).get('a'); if(v) window.lavish.queuePrompt('Buying online: '+v, {tag:'choice', text:'Online: '+v, element: event.currentTarget, data:{question:'online', answer:v}});"><div class="card-body gap-2"><h3 class="card-title text-base">Buying online<span class="new">NEW</span></h3><p class="text-sm">Screen 7 opens the chain's own shop with your list. Without a chain's permission, Loont cannot fill their basket for you; the affiliate programmes found (AH, Jumbo, Plus, Lidl) are the way to get product links, and they may pay a commission.</p><label class="text-sm"><input type="radio" name="a" value="open the chain shop with the list, product links via affiliate programmes (as drawn)" class="radio radio-sm"> As drawn: open the chain's shop with the list; product links through the affiliate programmes</label><label class="text-sm"><input type="radio" name="a" value="in store only in v1, online later" class="radio radio-sm"> In store only in v1, online later</label><label class="text-sm"><input type="radio" name="a" value="online only where a chain gives an API, otherwise in store" class="radio radio-sm"> Online only where a chain gives a proper way in</label><button class="btn btn-sm btn-outline mt-2">Queue answer</button></div></form>
+    <form data-lavish-question="q-language" class="card card-border bg-base-100" onsubmit="event.preventDefault(); const v=new FormData(event.currentTarget).get('a'); if(v) window.lavish.queuePrompt('Language: '+v, {tag:'choice', text:'Language: '+v, element: event.currentTarget, data:{question:'language', answer:v}});"><div class="card-body gap-2"><h3 class="card-title text-base">Language</h3><p class="text-sm">Decided: English only in v1, Dutch later. Product names stay as the chains sell them, in Dutch, with an English hint where it helps.</p><label class="text-sm"><input type="radio" name="a" value="follow the iPhone language, override in Settings (as drawn)" class="radio radio-sm"> Follow the iPhone's language, override in Settings</label><label class="text-sm"><input type="radio" name="a" value="ask for the language at set-up" class="radio radio-sm"> Ask at set-up</label><label class="text-sm"><input type="radio" name="a" value="English only in v1, Dutch later" class="radio radio-sm"> English only in v1, Dutch later</label><button class="btn btn-sm btn-outline mt-2">Queue answer</button></div></form>
+    <form data-lavish-question="q-verdict-first" class="card card-border bg-base-100" onsubmit="event.preventDefault(); const v=new FormData(event.currentTarget).get('a'); if(v) window.lavish.queuePrompt('Verdict screen layout: '+v, {tag:'choice', text:'Verdict layout: '+v, element: event.currentTarget, data:{question:'verdict-first', answer:v}});"><div class="card-body gap-2"><h3 class="card-title text-base">Verdict first, table second</h3><p class="text-sm">Screen 5 leads with one sentence and keeps the per-store table one tap away.</p><label class="text-sm"><input type="radio" name="a" value="verdict first, table one tap away (as drawn)" class="radio radio-sm"> As drawn</label><label class="text-sm"><input type="radio" name="a" value="verdict and full table on one screen" class="radio radio-sm"> Table on the same screen</label><button class="btn btn-sm btn-outline mt-2">Queue answer</button></div></form>
+    <form data-lavish-question="q-tabs" class="card card-border bg-base-100" onsubmit="event.preventDefault(); const v=new FormData(event.currentTarget).get('a'); if(v) window.lavish.queuePrompt('Navigation: '+v, {tag:'choice', text:'Navigation: '+v, element: event.currentTarget, data:{question:'tabs', answer:v}});"><div class="card-body gap-2"><h3 class="card-title text-base">Three tabs</h3><p class="text-sm">Insights, Groceries, Settings. Insights is home because seeing the saving was the ask; the old Saved tab lives inside it.</p><label class="text-sm"><input type="radio" name="a" value="three tabs: Insights, Groceries, Settings (as drawn)" class="radio radio-sm"> As drawn</label><label class="text-sm"><input type="radio" name="a" value="Groceries as the home tab, Insights second" class="radio radio-sm"> Groceries as home, Insights second</label><button class="btn btn-sm btn-outline mt-2">Queue answer</button></div></form>
+    <form data-lavish-question="q-follow" class="card card-border bg-base-100" onsubmit="event.preventDefault(); const v=new FormData(event.currentTarget).get('a'); if(v) window.lavish.queuePrompt('Counting a saving: '+v, {tag:'choice', text:'Counting: '+v, element: event.currentTarget, data:{question:'follow', answer:v}});"><div class="card-body gap-2"><h3 class="card-title text-base">A saving counts when you say "Done"</h3><p class="text-sm">Insights counts only verdicts you finish on the Buy screen. Honest, but it needs the tap.</p><label class="text-sm"><input type="radio" name="a" value="count on Done in the Buy screen (as drawn)" class="radio radio-sm"> As drawn</label><label class="text-sm"><input type="radio" name="a" value="ask afterwards: next time the app opens, did you go?" class="radio radio-sm"> Ask next time the app opens</label><button class="btn btn-sm btn-outline mt-2">Queue answer</button></div></form>
+  </div>
+</section>
+
+<section class="space-y-3">
+  <h2 class="text-2xl font-bold">Overall</h2>
+  <form data-lavish-question="overall" class="space-y-2 max-w-xl" onsubmit="event.preventDefault(); const f=new FormData(event.currentTarget); const v=f.get('v'); const n=f.get('n')||''; if(v) window.lavish.queuePrompt('Wireframes overall: '+v+(n?'. Notes: '+n:''), {tag:'overall', text:'Overall: '+v, element: event.currentTarget, data:{verdict:v, notes:n}});">
+    <div class="flex flex-wrap gap-3 text-sm"><label><input type="radio" name="v" value="agreed, write the design document" class="radio radio-sm"> Agreed, write them up as the design document</label><label><input type="radio" name="v" value="revise and show again" class="radio radio-sm"> Revise and show again</label></div>
+    <textarea name="n" class="textarea textarea-sm w-full" rows="3" placeholder="Anything missing? A screen you expected?"></textarea>
+    <button type="submit" class="btn btn-sm btn-neutral">Queue answer</button>
+  </form>
+  <p class="text-sm opacity-70">Source: the PRD at <code>docs/PRD.md</code> in this repository (sections 6, 7 and 8) and Idea.md sections 12, 39, 43 and 48 to 50 in the vault. Prices, distances and names on the screens are made up.</p>
+</section>
+
+</main>
+</body>
+</html>
