@@ -1,0 +1,52 @@
+<!-- @dsCard group="iOS app" viewport="1180x820" name="iPad split view" subtitle="Sidebar · list · verdict, landscape 1180×820" -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Loont — iPad</title>
+<link rel="stylesheet" href="../../styles.css">
+<style>body{margin:0;background:var(--cream-200);display:flex;justify-content:flex-start;padding:0}</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<script>if(!window.LoontDesignSystem_9ff2fe||!window.LoontDesignSystem_9ff2fe.StoreBars){document.write('<script src="../../_dev/loader.js" data-base="../../"><\/script>');}</script>
+</head><body><div id="root"></div>
+<script type="text/babel" src="data.jsx"></script>
+<script type="text/babel">
+const { Wordmark, Icon, NavBar, GroupedSection, ListRow, Pill, MatchDot, SearchField, Button, VerdictCard, StrategyRow, PriceAge, IconButton } = window.LoontDesignSystem_9ff2fe;
+const D = window.LOONT_DATA;
+function Side({ tab, setTab }) {
+  const items = [['insights','Insights','chart-no-axes-column'],['groceries','Groceries','shopping-basket'],['settings','Settings','settings']];
+  return <aside style={{ width: 260, flexShrink: 0, background: 'var(--bg-grouped)', borderRight: '1px solid var(--border-hairline)', padding: '28px 16px', display: 'flex', flexDirection: 'column', gap: 6 }}>
+    <div style={{ padding: '0 12px 20px' }}><Wordmark size={32} /></div>
+    {items.map(([id,l,ic]) => { const on = tab===id; return <button key={id} onClick={()=>setTab(id)} style={{ display:'flex', alignItems:'center', gap:12, minHeight:52, padding:'0 14px', border:'none', borderRadius:14, cursor:'pointer', background:on?'var(--brand)':'transparent', color:on?'#fff':'var(--text-strong)', font:'600 17px/22px var(--font-text)' }}><Icon name={ic} size={22}/>{l}</button>; })}
+  </aside>;
+}
+function IPad() {
+  const [tab, setTab] = React.useState('groceries');
+  const [list, setList] = React.useState('weekly');
+  const yes = list !== 'monthly';
+  return <div style={{ width: 1180, height: 820, display: 'flex', background: 'var(--bg-app)', overflow: 'hidden' }}>
+    <Side tab={tab} setTab={setTab} />
+    <section style={{ width: 400, flexShrink: 0, borderRight: '1px solid var(--border-hairline)', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+      <NavBar title="Groceries" trailing={<Button size="sm" icon="plus">New list</Button>} style={{ padding: '18px 24px 10px' }} />
+      <div style={{ overflowY: 'auto', padding: '4px 24px 24px', display: 'grid', gap: 20, alignContent: 'start' }}>
+        <GroupedSection>{D.lists.map(l => <ListRow key={l.id} title={l.name} subtitle={l.count + ' items' + (l.when ? ' · ' + l.when : '')} onClick={() => setList(l.id === 'last' ? 'weekly' : l.id)} style={{ background: list === l.id ? 'var(--brand-soft)' : 'transparent' }} trailing={l.verdict === 'reuse' ? <Pill size="sm">Reuse</Pill> : l.verdict === 'yes' ? <Pill tone="yes" size="sm">Worth it: Dirk</Pill> : <Pill tone="no" size="sm">Not worth it</Pill>} />)}</GroupedSection>
+        <SearchField />
+        <GroupedSection footer="18 items · 16 comparable · 1 substitute · 1 not">{D.items.slice(0,5).map(i => <ListRow key={i.id} leading={<MatchDot match={i.match}/>} title={i.name} subtitle={i.nl} accessory="none" trailing={<span style={{ font:'700 16px var(--font-text)', color:'var(--text-strong)', padding:'6px 12px', borderRadius:999, background:'var(--surface-sunken)' }}>{i.qty} {i.unit}</span>} />)}</GroupedSection>
+      </div>
+    </section>
+    <main style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+      <NavBar variant="inline" title="Verdict" trailing={<PriceAge label="prices" day="" time="06:10" />} style={{ padding: '14px 16px' }} />
+      <div style={{ overflowY: 'auto', padding: '8px 40px 24px', display: 'grid', gap: 22, alignContent: 'start', maxWidth: 640, width: '100%', margin: '0 auto', boxSizing: 'border-box' }}>
+        {yes ? <VerdictCard verdict="yes" instruction={<>Go to <b>Dirk</b> (Ferdinand Bolstraat).</>} detail={<>You save <b>€ 4.10</b> compared with Jumbo, your usual store. 1.9 km from you.</>} />
+             : <VerdictCard verdict="no" instruction={<>Stay with <b>Jumbo</b>.</>} detail="The cheapest other store (Dirk) is € 1.20 less, under your € 3 threshold, and 3.4 km further." />}
+        <GroupedSection footer={yes ? 'Splitting saves another € 1.30, under your € 3 threshold. Lidl: no prices.' : 'No saving worth a trip today. Change your threshold in Settings.'}>
+          {yes ? <><StrategyRow label="Everything at Dirk" total={54.2} recommended /><StrategyRow label="Everything at Jumbo" tag="usual" total={58.3} /><StrategyRow label="Dirk + Aldi, 2 stores" total={52.9} extra="+ 2.1 km" /></>
+               : <><StrategyRow label="Everything at Jumbo" tag="usual" total={41.6} recommended /><StrategyRow label="Everything at Dirk" total={40.4} extra="+ 3.4 km" /><StrategyRow label="Jumbo + Dirk" total={39.9} extra="+ 3.4 km" /></>}
+        </GroupedSection>
+        <div style={{ display: 'flex', gap: 12 }}>{yes ? <Button icon="circle-check" style={{ flex: 1 }}>Follow this verdict</Button> : <Button variant="secondary" trailingIcon="chevron-right" style={{ flex: 1 }}>Buy at Jumbo</Button>}<Button variant="secondary" trailingIcon="chevron-right">Compare per store</Button></div>
+      </div>
+    </main>
+  </div>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<IPad/>);
+</script></body></html>

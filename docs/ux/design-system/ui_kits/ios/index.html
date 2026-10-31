@@ -1,0 +1,48 @@
+<!-- @dsCard group="iOS app" viewport="1000x940" name="iPhone app" subtitle="Click-through: set-up, Insights, Groceries, List, Verdict, Buy, Compare, Item, Settings" -->
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loont — iPhone UI kit</title>
+<link rel="stylesheet" href="../../styles.css">
+<style>body{margin:0;min-height:100vh;background:var(--cream-200);display:flex;align-items:flex-start;justify-content:center;gap:40px;padding:32px 24px;flex-wrap:wrap}.side{width:260px;display:flex;flex-direction:column;gap:10px;padding-top:24px}.side h2{margin:0;font:var(--type-title);color:var(--text-strong)}.side p{margin:0;font:var(--type-footnote);color:var(--text-muted)}.side button{all:unset;cursor:pointer;font:600 15px/20px var(--font-text);color:var(--text-strong);padding:10px 14px;border-radius:12px;background:var(--surface-card);box-shadow:var(--shadow-card)}.side button:hover{background:var(--brand-soft)}</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<script>if(!window.LoontDesignSystem_9ff2fe||!window.LoontDesignSystem_9ff2fe.StoreBars){document.write('<script src="../../_dev/loader.js" data-base="../../"><\/script>');}</script>
+</head><body>
+<div id="root"></div>
+<script type="text/babel" src="ios-frame.jsx"></script>
+<script type="text/babel" src="data.jsx"></script>
+<script type="text/babel" src="Screen.jsx"></script>
+<script type="text/babel" src="SetupScreen.jsx"></script>
+<script type="text/babel" src="InsightsScreen.jsx"></script>
+<script type="text/babel" src="GroceriesScreen.jsx"></script>
+<script type="text/babel" src="ListScreen.jsx"></script>
+<script type="text/babel" src="VerdictScreen.jsx"></script>
+<script type="text/babel" src="BuyScreen.jsx"></script>
+<script type="text/babel" src="CompareScreen.jsx"></script>
+<script type="text/babel" src="ItemScreen.jsx"></script>
+<script type="text/babel" src="SettingsScreen.jsx"></script>
+<script type="text/babel" src="App.jsx"></script>
+<script type="text/babel">
+function Kit(){
+  const [k,setK]=React.useState(0);
+  const jump = stack => { const s = JSON.parse(localStorage.getItem('loont-kit')||'{}'); localStorage.setItem('loont-kit', JSON.stringify(Object.assign({tabRoot:stack[0],listId:'weekly'}, s, {stack, tabRoot: stack[0]}))); setK(k+1); };
+  const jumpList = (id, stack) => { localStorage.setItem('loont-kit', JSON.stringify({stack, tabRoot:'groceries', listId:id})); setK(k+1); };
+  return <>
+    <IOSDevice><LoontApp key={k} /></IOSDevice>
+    <div className="side"><h2>Jump to a screen</h2><p>Or tap through the app. The weekly path: Groceries → List → Verdict → Buy → Insights.</p>
+      <button onClick={()=>jump(['setup'])}>1 · Set-up</button>
+      <button onClick={()=>jump(['insights'])}>2 · Insights</button>
+      <button onClick={()=>jump(['groceries'])}>3 · Groceries</button>
+      <button onClick={()=>jumpList('weekly',['groceries','list'])}>4 · List</button>
+      <button onClick={()=>jumpList('weekly',['groceries','list','verdict'])}>5 · Verdict: Worth it</button>
+      <button onClick={()=>jumpList('monthly',['groceries','list','verdict'])}>6 · Verdict: Not worth it</button>
+      <button onClick={()=>jumpList('weekly',['groceries','list','verdict','buy'])}>7 · Buy at Dirk</button>
+      <button onClick={()=>jumpList('weekly',['groceries','list','verdict','compare'])}>8 · Compare per store</button>
+      <button onClick={()=>jumpList('weekly',['groceries','list','verdict','compare','item'])}>9 · Item match</button>
+      <button onClick={()=>jump(['settings'])}>10 · Settings</button>
+    </div></>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Kit/>);
+</script>
+</body></html>

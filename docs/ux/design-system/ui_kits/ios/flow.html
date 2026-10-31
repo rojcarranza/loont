@@ -1,0 +1,83 @@
+<!-- @dsCard group="iOS app" viewport="1400x800" name="Weekly flow" subtitle="Set-up → Groceries → List → Verdict → Buy → Insights, with side screens" -->
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Loont — weekly flow</title>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="../../styles.css">
+<style>body{margin:0;background:var(--cream-200)}#root{position:absolute;left:0;top:0}</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<script>if(!window.LoontDesignSystem_9ff2fe||!window.LoontDesignSystem_9ff2fe.StoreBars){document.write('<script src="../../_dev/loader.js" data-base="../../"><\/script>');}</script>
+</head><body><div id="root"></div>
+<script type="text/babel" src="ios-frame.jsx"></script>
+<script type="text/babel" src="data.jsx"></script>
+<script type="text/babel" src="Screen.jsx"></script>
+<script type="text/babel" src="SetupScreen.jsx"></script>
+<script type="text/babel" src="InsightsScreen.jsx"></script>
+<script type="text/babel" src="GroceriesScreen.jsx"></script>
+<script type="text/babel" src="ListScreen.jsx"></script>
+<script type="text/babel" src="VerdictScreen.jsx"></script>
+<script type="text/babel" src="BuyScreen.jsx"></script>
+<script type="text/babel" src="CompareScreen.jsx"></script>
+<script type="text/babel" src="ItemScreen.jsx"></script>
+<script type="text/babel" src="SettingsScreen.jsx"></script>
+<script type="text/babel">
+const { Icon, Wordmark } = window.LoontDesignSystem_9ff2fe;
+const noop = () => {};
+const mk = o => Object.assign({ listId: 'weekly', buyStore: 'Dirk', threshold: 3, usual: 'Jumbo', saved: 23.4, allTime: 41.15, followed: 4,
+  verdictFor: id => id === 'monthly' ? 'no' : 'yes', setThreshold: noop, finishSetup: noop, tab: noop, back: noop, openList: noop, openVerdict: noop, openBuy: noop, openCompare: noop, openItem: noop, done: noop, restart: noop }, o);
+const W = 402, H = 874, GAP = 150, STEP = W + GAP, X0 = 80, Y1 = 330, Y2 = Y1 + H + 260;
+
+const MAIN = [
+  { n: '1', title: 'Set-up', note: 'Once. Usual store and where you leave from.', S: SetupScreen, app: mk({}), next: 'Done' },
+  { n: '3', title: 'Groceries', note: 'Your lists, each with its last verdict.', S: GroceriesScreen, app: mk({}), next: 'Tap Weekly groceries' },
+  { n: '4', title: 'List', note: 'Search, quantities, a match dot per item.', S: ListScreen, app: mk({}), next: 'Is it worth it?' },
+  { n: '5', title: 'Verdict', note: 'One answer, the saving and your threshold.', S: VerdictScreen, app: mk({}), next: 'Follow this verdict', hero: true },
+  { n: '7', title: 'Buy', note: 'In the store with a checklist, or online.', S: BuyScreen, app: mk({}), next: 'Done, I bought at Dirk' },
+  { n: '2', title: 'Insights', note: 'Home. What you saved and what your lists say.', S: InsightsScreen, app: mk({ saved: 27.5, followed: 5 }) }
+];
+const SIDE = [
+  { n: '6', title: 'Not worth it', note: 'Same frame, said as plainly as the yes.', S: VerdictScreen, app: mk({ listId: 'monthly' }), col: 3 },
+  { n: '8', title: 'Compare per store', note: 'Your list totalled at every store.', S: CompareScreen, app: mk({}), col: 4 },
+  { n: '9', title: 'Item match', note: 'What matched at each chain; brand lock.', S: ItemScreen, app: mk({}), col: 5 },
+  { n: '10', title: 'Settings', note: 'Threshold, max stores, usual store.', S: SettingsScreen, app: mk({}), col: 6 }
+];
+
+function Label({ x, y, item }) {
+  return <div style={{ position: 'absolute', left: x, top: y, width: W, display: 'flex', gap: 14, alignItems: 'flex-start' }}>
+    <span style={{ width: 44, height: 44, flexShrink: 0, borderRadius: '50%', background: item.hero ? 'var(--apricot-500)' : 'var(--brand)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', font: '800 20px/1 var(--font-display)' }}>{item.n}</span>
+    <div><div style={{ font: '800 30px/36px var(--font-display)', letterSpacing: '-0.02em', color: 'var(--text-strong)' }}>{item.title}</div><div style={{ font: 'var(--type-callout)', color: 'var(--text-body)', marginTop: 2 }}>{item.note}</div></div>
+  </div>;
+}
+function Phone({ x, y, item }) {
+  const S = item.S;
+  return <div style={{ position: 'absolute', left: x, top: y }}><IOSDevice><S app={item.app} /></IOSDevice></div>;
+}
+function Arrow({ x, y, w, label }) {
+  return <div style={{ position: 'absolute', left: x, top: y, width: w, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
+    <span style={{ font: '700 15px/20px var(--font-text)', color: 'var(--leaf-700)', background: 'var(--surface-card)', borderRadius: 999, padding: '6px 12px', boxShadow: 'var(--shadow-card)', textAlign: 'center', maxWidth: w - 8 }}>{label}</span>
+    <span style={{ display: 'flex', alignItems: 'center', width: '100%', color: 'var(--leaf-600)' }}><span style={{ flex: 1, height: 3, background: 'var(--leaf-600)', borderRadius: 2 }}></span><Icon name="chevron-right" size={28} strokeWidth={3} style={{ marginLeft: -12 }} /></span>
+  </div>;
+}
+function Board() {
+  const total = X0 * 2 + MAIN.length * W + (MAIN.length - 1) * GAP;
+  return <div style={{ position: 'relative', width: total, height: Y2 + H + 200 }}>
+    <div style={{ position: 'absolute', left: X0, top: 70, display: 'flex', alignItems: 'flex-end', gap: 28 }}>
+      <Wordmark size={64} />
+      <div><div style={{ font: '800 44px/50px var(--font-display)', letterSpacing: '-0.02em', color: 'var(--text-strong)' }}>The weekly flow</div>
+      <div style={{ font: 'var(--type-body)', color: 'var(--text-body)', maxWidth: 900 }}>Set-up runs once. Every week: build the list, ask “Is it worth it?”, follow the verdict, buy, and see the saving grow in Insights. Next week starts again from Groceries.</div></div>
+    </div>
+    {MAIN.map((m, i) => { const x = X0 + i * STEP; return <React.Fragment key={m.n}>
+      <Label x={x} y={Y1 - 110} item={m} />
+      <Phone x={x} y={Y1} item={m} />
+      {m.next ? <Arrow x={x + W + 8} y={Y1 + H / 2 - 40} w={GAP - 16} label={m.next} /> : null}
+    </React.Fragment>; })}
+    <div style={{ position: 'absolute', left: X0 + 3 * STEP, top: Y1 + H + 40, width: 3 * STEP + W, height: 120, borderLeft: '3px dashed var(--leaf-300)', borderTop: '3px dashed var(--leaf-300)', borderTopLeftRadius: 24 }}></div>
+    <div style={{ position: 'absolute', left: X0 + 3 * STEP + 24, top: Y1 + H + 60, font: '700 16px/22px var(--font-text)', color: 'var(--leaf-700)' }}>Reached from the verdict · Compare per store › Item · Settings sits beside the path</div>
+    <div style={{ position: 'absolute', left: X0 + 5 * STEP, top: Y1 + H + 4, width: W, textAlign: 'center', font: '600 15px/20px var(--font-text)', color: 'var(--text-muted)', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 6 }}><Icon name="refresh-cw" size={16} />Next week: from Insights to Groceries</div>
+    {SIDE.map(s => { const x = X0 + (s.col - 1) * STEP; return <React.Fragment key={s.n}><Label x={x} y={Y2 - 110} item={s} /><Phone x={x} y={Y2} item={s} /></React.Fragment>; })}
+  </div>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Board/>);
+</script></body></html>

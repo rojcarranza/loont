@@ -1,0 +1,63 @@
+/* Loont colour tokens. Base ramps first, semantic aliases after. */
+:root{
+/* Cream / sand neutrals — warm paper, never pure grey */
+--cream-0:#FFFFFF;--cream-50:#FBF7F1;--cream-100:#F5EFE5;--cream-200:#ECE3D5;--cream-300:#DDD2C1;--cream-400:#C2B5A1;
+/* Ink — warm green-black */
+--ink-900:#1D2A24;--ink-700:#3A4740;--ink-500:#5E6A63;--ink-400:#7C867F;--ink-300:#A3ABA5;
+/* Leaf green — the "it pays off" colour */
+--leaf-50:#EBF5EE;--leaf-100:#D4EBDC;--leaf-200:#AEDABE;--leaf-300:#7FC39A;--leaf-500:#2E8A5A;--leaf-600:#22744A;--leaf-700:#1A5C3B;--leaf-800:#13452C;
+/* Apricot — money / saving highlight */
+--apricot-50:#FFF4EA;--apricot-100:#FFE6CF;--apricot-300:#FFC48F;--apricot-500:#F08A3A;--apricot-700:#A8530F;
+/* Semantic hues */
+--amber-100:#FCF0D2;--amber-600:#9A6510;
+--brick-100:#FBE5DF;--brick-600:#B0402B;
+--sky-100:#E3EEF7;--sky-600:#2D628F;
+
+/* Semantic aliases */
+--bg-app:var(--cream-50);
+--bg-grouped:var(--cream-100);
+--surface-card:var(--cream-0);
+--surface-sunken:var(--cream-100);
+--surface-pressed:var(--cream-200);
+--surface-inverse:var(--ink-900);
+
+--text-strong:var(--ink-900);
+--text-body:var(--ink-700);
+--text-muted:var(--ink-500);
+--text-faint:var(--ink-400);
+--text-on-brand:#FFFFFF;
+--text-on-inverse:var(--cream-50);
+--text-link:var(--leaf-600);
+
+--border-hairline:var(--cream-200);
+--border-default:var(--cream-300);
+--border-strong:var(--ink-900);
+--focus-ring:var(--leaf-500);
+
+--brand:var(--leaf-600);
+--brand-pressed:var(--leaf-700);
+--brand-soft:var(--leaf-50);
+--brand-soft-strong:var(--leaf-100);
+
+--saving:var(--apricot-700);
+--saving-soft:var(--apricot-100);
+
+/* Verdict pairs: yes and no carry equal visual weight */
+--verdict-yes-bg:var(--leaf-50);--verdict-yes-border:var(--leaf-600);--verdict-yes-fg:var(--leaf-700);
+--verdict-no-bg:var(--cream-100);--verdict-no-border:var(--ink-900);--verdict-no-fg:var(--ink-900);
+
+--status-stale-bg:var(--amber-100);--status-stale-fg:var(--amber-600);
+--status-danger-bg:var(--brick-100);--status-danger-fg:var(--brick-600);
+--status-info-bg:var(--sky-100);--status-info-fg:var(--sky-600);
+--status-ok-bg:var(--leaf-50);--status-ok-fg:var(--leaf-700);
+}
+[data-theme="dark"]{
+--bg-app:#141A17;--bg-grouped:#0F1412;--surface-card:#1E2622;--surface-sunken:#18201C;--surface-pressed:#27312C;--surface-inverse:var(--cream-50);
+--text-strong:#F5EFE5;--text-body:#DCD5CA;--text-muted:#A9B0AA;--text-faint:#858D87;--text-on-inverse:var(--ink-900);--text-link:var(--leaf-300);
+--border-hairline:#2A332E;--border-default:#36403A;--border-strong:#F5EFE5;
+--brand:var(--leaf-300);--brand-pressed:var(--leaf-200);--brand-soft:#1C3327;--brand-soft-strong:#22412F;--text-on-brand:var(--ink-900);
+--saving:var(--apricot-300);--saving-soft:#3A2A1B;
+--verdict-yes-bg:#1C3327;--verdict-yes-border:var(--leaf-300);--verdict-yes-fg:var(--leaf-200);
+--verdict-no-bg:#232B27;--verdict-no-border:#F5EFE5;--verdict-no-fg:#F5EFE5;
+--status-stale-bg:#3A2F14;--status-stale-fg:#F2C870;--status-danger-bg:#3D211B;--status-danger-fg:#F2A08F;--status-info-bg:#1B2B39;--status-info-fg:#9CC4E6;--status-ok-bg:#1C3327;--status-ok-fg:var(--leaf-200);
+}

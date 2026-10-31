@@ -1,0 +1,35 @@
+/* Loont type. Bricolage Grotesque for verdicts, money and titles; Figtree for everything you read and tap.
+   Sizes in px = iOS points at the default Dynamic Type size. Body is 18, one step above iOS default, for reading in the aisle. */
+:root{
+--font-display:'Bricolage Grotesque','SF Pro Rounded',ui-rounded,system-ui,sans-serif;
+--font-text:'Figtree','SF Pro Text',-apple-system,system-ui,sans-serif;
+--font-mono:ui-monospace,'SF Mono',Menlo,monospace;
+
+--weight-regular:400;--weight-medium:500;--weight-semibold:600;--weight-bold:700;--weight-heavy:800;
+
+--size-verdict:44px;--lh-verdict:46px;
+--size-money:40px;--lh-money:44px;
+--size-large-title:34px;--lh-large-title:40px;
+--size-title-1:28px;--lh-title-1:34px;
+--size-title-2:22px;--lh-title-2:28px;
+--size-title-3:20px;--lh-title-3:26px;
+--size-headline:18px;--lh-headline:24px;
+--size-body:18px;--lh-body:26px;
+--size-callout:16px;--lh-callout:22px;
+--size-footnote:14px;--lh-footnote:20px;
+--size-caption:13px;--lh-caption:18px;
+--size-tab:12px;
+
+--tracking-display:-0.02em;--tracking-tight:-0.01em;--tracking-caps:0.06em;
+
+/* Semantic type roles */
+--type-verdict:var(--weight-heavy) var(--size-verdict)/var(--lh-verdict) var(--font-display);
+--type-money:var(--weight-heavy) var(--size-money)/var(--lh-money) var(--font-display);
+--type-large-title:var(--weight-heavy) var(--size-large-title)/var(--lh-large-title) var(--font-display);
+--type-title:var(--weight-bold) var(--size-title-2)/var(--lh-title-2) var(--font-display);
+--type-headline:var(--weight-semibold) var(--size-headline)/var(--lh-headline) var(--font-text);
+--type-body:var(--weight-regular) var(--size-body)/var(--lh-body) var(--font-text);
+--type-callout:var(--weight-regular) var(--size-callout)/var(--lh-callout) var(--font-text);
+--type-footnote:var(--weight-regular) var(--size-footnote)/var(--lh-footnote) var(--font-text);
+--type-caption:var(--weight-medium) var(--size-caption)/var(--lh-caption) var(--font-text);
+}
