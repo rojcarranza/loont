@@ -1,0 +1,23 @@
+{
+  "id": "no-data-chain-never-wins",
+  "description": "Lidl is marked no data; even an offer listed for it is ignored. With no other chain, the usual store stands.",
+  "input": {
+    "usual_chain": "jumbo", "threshold_cents": 300, "max_stores": 2, "min_coverage_percent": 60,
+    "chains": [
+      {"id": "jumbo", "status": "fresh", "distance_m": 1100, "sells_online": true},
+      {"id": "lidl", "status": "no_data", "distance_m": 500, "sells_online": false}
+    ],
+    "items": [
+      {"group": "milk-semi-1l", "quantity_milli": 1000, "brand_locked": false, "offers": {"jumbo": {"price_cents": 119, "tier": "exact"}, "lidl": {"price_cents": 10, "tier": "exact"}}}
+    ]
+  },
+  "expected": {
+    "verdict": "stay",
+    "recommended_chains": ["jumbo"],
+    "saving_cents": 0,
+    "reasons": ["chain_no_data", "usual_is_cheapest"],
+    "excluded_chains": {"lidl": "no_data"},
+    "no_best_alternative": true,
+    "no_split": true
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "unknown-distance-stays-unknown",
+  "description": "When no store was found for a chain, its extra distance is unknown rather than zero, and a known one still sorts before it on a tie.",
+  "input": {
+    "usual_chain": "jumbo", "threshold_cents": 300, "max_stores": 1, "min_coverage_percent": 60,
+    "chains": [
+      {"id": "jumbo", "status": "fresh", "distance_m": 1100, "sells_online": true},
+      {"id": "dirk", "status": "fresh", "distance_m": null, "sells_online": true},
+      {"id": "plus", "status": "fresh", "distance_m": 2400, "sells_online": true}
+    ],
+    "items": [
+      {"group": "milk-semi-1l", "quantity_milli": 1000, "brand_locked": false, "offers": {"jumbo": {"price_cents": 119, "tier": "exact"}, "dirk": {"price_cents": 99, "tier": "exact"}, "plus": {"price_cents": 99, "tier": "exact"}}}
+    ]
+  },
+  "expected": {
+    "verdict": "stay",
+    "best_alternative": {"chains": ["plus"], "saving_cents": 20, "extra_distance_m": 1300},
+    "chain_totals": {
+      "dirk": {"total_cents": 99, "matched_count": 1, "partial": false}
+    }
+  }
+}

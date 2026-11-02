@@ -1,0 +1,28 @@
+{
+  "id": "stale-chain-left-out",
+  "description": "Plus has the best price but its prices are older than 48 hours: left out and named. The verdict rests on the fresh chains.",
+  "input": {
+    "usual_chain": "jumbo", "threshold_cents": 300, "max_stores": 2, "min_coverage_percent": 60,
+    "chains": [
+      {"id": "jumbo", "status": "fresh", "distance_m": 1100, "sells_online": true},
+      {"id": "plus", "status": "stale", "distance_m": 900, "sells_online": true},
+      {"id": "dirk", "status": "fresh", "distance_m": 1900, "sells_online": true}
+    ],
+    "items": [
+      {"group": "milk-semi-1l", "quantity_milli": 1000, "brand_locked": false, "offers": {"jumbo": {"price_cents": 119, "tier": "exact"}, "plus": {"price_cents": 59, "tier": "exact"}, "dirk": {"price_cents": 115, "tier": "exact"}}}
+    ]
+  },
+  "expected": {
+    "verdict": "stay",
+    "recommended_chains": ["jumbo"],
+    "saving_cents": 0,
+    "reasons": ["chain_stale", "saving_under_threshold", "split_under_threshold"],
+    "excluded_chains": {"plus": "stale"},
+    "best_alternative": {"chains": ["dirk"], "saving_cents": 4, "extra_distance_m": 800},
+    "chain_totals": {
+      "plus": {"total_cents": null, "matched_count": 0, "partial": false, "excluded": "stale"},
+      "jumbo": {"total_cents": 119, "matched_count": 1, "partial": false},
+      "dirk": {"total_cents": 115, "matched_count": 1, "partial": false}
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "usual-is-cheapest",
+  "description": "No saving to be had today: the usual store is the cheapest.",
+  "input": {
+    "usual_chain": "jumbo", "threshold_cents": 300, "max_stores": 2, "min_coverage_percent": 60,
+    "chains": [
+      {"id": "jumbo", "status": "fresh", "distance_m": 1100, "sells_online": true},
+      {"id": "dirk", "status": "fresh", "distance_m": 1900, "sells_online": true}
+    ],
+    "items": [
+      {"group": "milk-semi-1l", "quantity_milli": 2000, "brand_locked": false, "offers": {"jumbo": {"price_cents": 119, "tier": "exact"}, "dirk": {"price_cents": 125, "tier": "exact"}}},
+      {"group": "bread-wholemeal", "quantity_milli": 1000, "brand_locked": false, "offers": {"jumbo": {"price_cents": 189, "tier": "exact"}, "dirk": {"price_cents": 199, "tier": "exact"}}}
+    ]
+  },
+  "expected": {
+    "verdict": "stay",
+    "recommended_chains": ["jumbo"],
+    "saving_cents": 0,
+    "reasons": ["usual_is_cheapest"],
+    "best_alternative": {"chains": ["dirk"], "saving_cents": -22, "extra_distance_m": 800},
+    "split_additional_saving_cents": 0
+  }
+}

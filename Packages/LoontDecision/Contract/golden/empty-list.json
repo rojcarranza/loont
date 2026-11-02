@@ -1,0 +1,14 @@
+{
+  "id": "empty-list",
+  "description": "An empty list has no verdict.",
+  "input": {
+    "usual_chain": "jumbo", "threshold_cents": 300, "max_stores": 2, "min_coverage_percent": 60,
+    "chains": [{"id": "jumbo", "status": "fresh", "distance_m": 1100, "sells_online": true}],
+    "items": []
+  },
+  "expected": {
+    "verdict": "no_verdict",
+    "reasons": ["empty_list"],
+    "no_best_alternative": true
+  }
+}

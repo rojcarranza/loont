@@ -1,0 +1,27 @@
+{
+  "id": "brand-lock-off-counts-substitute",
+  "description": "The same list without the brand lock: Aldi's substitute counts, Aldi saves EUR 1.60 and becomes the best alternative, still under the threshold.",
+  "input": {
+    "usual_chain": "jumbo", "threshold_cents": 300, "max_stores": 2, "min_coverage_percent": 60,
+    "chains": [
+      {"id": "jumbo", "status": "fresh", "distance_m": 1100, "sells_online": true},
+      {"id": "dirk", "status": "fresh", "distance_m": 1900, "sells_online": true},
+      {"id": "aldi", "status": "fresh", "distance_m": 2700, "sells_online": false}
+    ],
+    "items": [
+      {"group": "peanut-butter-350g", "quantity_milli": 1000, "brand_locked": false, "offers": {"jumbo": {"price_cents": 319, "tier": "exact"}, "dirk": {"price_cents": 289, "tier": "exact"}, "aldi": {"price_cents": 199, "tier": "house_brand_substitute"}}},
+      {"group": "milk-semi-1l", "quantity_milli": 2000, "brand_locked": false, "offers": {"jumbo": {"price_cents": 119, "tier": "exact"}, "dirk": {"price_cents": 109, "tier": "exact"}, "aldi": {"price_cents": 99, "tier": "exact"}}}
+    ]
+  },
+  "expected": {
+    "verdict": "stay",
+    "recommended_chains": ["jumbo"],
+    "saving_cents": 0,
+    "reasons": ["saving_under_threshold", "split_under_threshold"],
+    "excluded_chains": {},
+    "best_alternative": {"chains": ["aldi"], "saving_cents": 160, "extra_distance_m": 1600},
+    "items": {
+      "peanut-butter-350g": {"comparable_at_recommended": true, "cheaper_at_recommended": false, "substitute_excluded_by_brand_lock": false}
+    }
+  }
+}

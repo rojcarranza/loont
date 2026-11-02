@@ -1,0 +1,30 @@
+{
+  "id": "split-pays-off",
+  "description": "Aldi alone saves EUR 5; adding Dirk saves EUR 3.50 more, which clears the threshold, so the split is recommended.",
+  "input": {
+    "usual_chain": "jumbo", "threshold_cents": 300, "max_stores": 2, "min_coverage_percent": 60,
+    "chains": [
+      {"id": "jumbo", "status": "fresh", "distance_m": 1000, "sells_online": true},
+      {"id": "dirk", "status": "fresh", "distance_m": 1500, "sells_online": true},
+      {"id": "aldi", "status": "fresh", "distance_m": 1200, "sells_online": false}
+    ],
+    "items": [
+      {"group": "coffee-500g", "quantity_milli": 1000, "brand_locked": false, "offers": {"jumbo": {"price_cents": 799, "tier": "exact"}, "dirk": {"price_cents": 449, "tier": "exact"}, "aldi": {"price_cents": 799, "tier": "exact"}}},
+      {"group": "nappies-size4", "quantity_milli": 1000, "brand_locked": false, "offers": {"jumbo": {"price_cents": 1499, "tier": "exact"}, "dirk": {"price_cents": 1499, "tier": "exact"}, "aldi": {"price_cents": 999, "tier": "exact"}}},
+      {"group": "milk-semi-1l", "quantity_milli": 2000, "brand_locked": false, "offers": {"jumbo": {"price_cents": 119, "tier": "exact"}, "dirk": {"price_cents": 119, "tier": "exact"}, "aldi": {"price_cents": 119, "tier": "exact"}}}
+    ]
+  },
+  "expected": {
+    "verdict": "go",
+    "recommended_chains": ["aldi", "dirk"],
+    "saving_cents": 850,
+    "reasons": ["saving_meets_threshold", "split_saves_more"],
+    "split_additional_saving_cents": 350,
+    "best_alternative": {"chains": ["aldi"], "saving_cents": 500, "extra_distance_m": 200},
+    "strategies": [
+      {"kind": "single", "chains": ["aldi"], "total_cents": 2036, "covered_item_count": 3, "saving_cents": 500, "extra_distance_m": 200, "recommended": false},
+      {"kind": "usual", "chains": ["jumbo"], "total_cents": 2536, "covered_item_count": 3, "saving_cents": 0, "extra_distance_m": 0, "recommended": false},
+      {"kind": "split", "chains": ["aldi", "dirk"], "total_cents": 1686, "covered_item_count": 3, "saving_cents": 850, "extra_distance_m": 1700, "recommended": true}
+    ]
+  }
+}

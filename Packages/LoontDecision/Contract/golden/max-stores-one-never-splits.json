@@ -1,0 +1,24 @@
+{
+  "id": "max-stores-one-never-splits",
+  "description": "With the store limit at one, no split is considered even though Aldi and Dirk together would save far more.",
+  "input": {
+    "usual_chain": "jumbo", "threshold_cents": 300, "max_stores": 1, "min_coverage_percent": 60,
+    "chains": [
+      {"id": "jumbo", "status": "fresh", "distance_m": 1000, "sells_online": true},
+      {"id": "dirk", "status": "fresh", "distance_m": 1500, "sells_online": true},
+      {"id": "aldi", "status": "fresh", "distance_m": 1200, "sells_online": false}
+    ],
+    "items": [
+      {"group": "coffee-500g", "quantity_milli": 1000, "brand_locked": false, "offers": {"jumbo": {"price_cents": 799, "tier": "exact"}, "dirk": {"price_cents": 449, "tier": "exact"}, "aldi": {"price_cents": 799, "tier": "exact"}}},
+      {"group": "nappies-size4", "quantity_milli": 1000, "brand_locked": false, "offers": {"jumbo": {"price_cents": 1499, "tier": "exact"}, "dirk": {"price_cents": 1499, "tier": "exact"}, "aldi": {"price_cents": 999, "tier": "exact"}}}
+    ]
+  },
+  "expected": {
+    "verdict": "go",
+    "recommended_chains": ["aldi"],
+    "saving_cents": 500,
+    "reasons": ["saving_meets_threshold"],
+    "no_split": true,
+    "strategy_kinds": ["single", "usual"]
+  }
+}
