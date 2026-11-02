@@ -130,7 +130,7 @@ Loont answers one question: **given everything I need to buy, what is the cheape
 
 - **Backend owns the data:** `loont-backend` holds `PriceCore` (the `PriceSource` protocol, adapters, normalisation, matching) and the pipeline that writes the catalogue. Adapters: `CheckjebonSource` (development, `licensed = false`), later `LicensedSource`.
 - **Catalogue is the contract:** a versioned SQLite file plus manifest (`schema_version`, `generated_at`, per-chain `fetched_at`, `licensed`). The app depends only on this schema, never on a source.
-- **App owns the decision:** `loont` holds the optimizer, the net-cost model, MapKit, lists and UI, and reads the catalogue read-only.
+- **App owns the decision:** the app makes every decision on the phone. The optimizer and the net-cost model are the `LoontDecision` library in `loont-backend`, which the app takes by version tag (TECH-SPEC in `loont-backend`, round 1 question 3); `loont` holds MapKit, lists and UI, and reads the catalogue read-only.
 - **Publish guard:** the pipeline refuses to publish an unlicensed catalogue to the public channel; development catalogues go to a private channel or are bundled in local builds only.
 - **Lidl:** absent from every catalogue until a licensed source covers it.
 - **Online hand-off:** the Buy screen opens the chain's own shop; product links come from the affiliate programmes found in research (AH on Partnerize, Jumbo on TradeTracker, Plus and Lidl on Awin) once Loont is accepted as a publisher, which also makes the hand-off a possible, honest revenue line. Track L.
