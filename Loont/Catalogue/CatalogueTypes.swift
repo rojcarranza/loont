@@ -1,6 +1,7 @@
 // The read-only price catalogue (PRD P0-3, TECH-RESEARCH §7): integer cents,
 // UTC dates, ASCII chain ids, a chain-neutral product group per list item.
-// This is the contract the pipeline in loont-backend writes to.
+// The pipeline in loont-backend writes it as price file format 2, which its
+// contract/schema.sql defines.
 import Foundation
 import LoontDecision
 
@@ -16,7 +17,7 @@ nonisolated struct Chain: Identifiable, Hashable, Codable, Sendable {
     var searchURL: String?
     /// "delivery or pick-up".
     var onlineNote: String?
-    /// When the pipeline last fetched this chain. `nil` means no prices at all.
+    /// When the source last updated this chain's prices. `nil` means no prices at all.
     var fetchedAt: Date?
 
     var host: String {
@@ -49,7 +50,10 @@ nonisolated struct Product: Identifiable, Hashable, Codable, Sendable {
     var name: String
     var brand: String?
     var sizeText: String?
-    var unitPriceText: String?
+    /// The package size in the file's base unit: grams, millilitres or pieces.
+    var sizeAmount: Double?
+    /// "gram", "millilitre" or "piece".
+    var sizeUnit: String?
     var priceCents: Int
     var tier: MatchTier
     var productURL: String?
@@ -61,6 +65,28 @@ nonisolated struct CatalogueInfo: Hashable, Codable, Sendable {
     var generatedAt: Date
     var source: String
     var schemaVersion: Int
+}
+
+/// Where a development build downloads the daily file, and the key the storage
+/// asks for (TECH-SPEC sections 6 and 8). Both come from the git-ignored
+/// Config/Catalogue.xcconfig through Info.plist; without them there is no download.
+nonisolated struct CatalogueRemote: Hashable, Sendable {
+    var manifestURL: URL
+    var key: String
+
+    static func from(_ bundle: Bundle) -> CatalogueRemote? {
+        guard let address = bundle.object(forInfoDictionaryKey: "LoontCatalogueManifestURL") as? String,
+              let url = URL(string: address), url.scheme != nil,
+              let key = bundle.object(forInfoDictionaryKey: "LoontCatalogueKey") as? String, !key.isEmpty else { return nil }
+        return CatalogueRemote(manifestURL: url, key: key)
+    }
+
+    /// The storage answers "not found" to a request without the key.
+    func request(_ url: URL) -> URLRequest {
+        var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData)
+        request.setValue("Bearer \(key)", forHTTPHeaderField: "Authorization")
+        return request
+    }
 }
 
 nonisolated enum CatalogueRules {

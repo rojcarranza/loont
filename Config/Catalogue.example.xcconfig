@@ -1,0 +1,5 @@
+// Copy to Config/Catalogue.xcconfig, which git ignores, fill in both values
+// and rebuild. A new key in the Worker and a rebuild change it.
+// "//" starts a comment in this file, so the address puts $() between the slashes.
+LOONT_CATALOGUE_MANIFEST_URL = https:/$()/your-worker.example.workers.dev/private/manifest.json
+LOONT_CATALOGUE_KEY = the-read-key

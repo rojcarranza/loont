@@ -8,8 +8,10 @@ xcuserdata/
 # Swift Package Manager
 .build/
 .swiftpm/
-Packages/*/.build/
 
 # Local tooling
 Tools/*.pyc
 __pycache__/
+
+# The storage address and read key for development builds (Config/Catalogue.example.xcconfig)
+Config/Catalogue.xcconfig

@@ -22,6 +22,16 @@ final class FormattingTests: XCTestCase {
         XCTAssertEqual(EuroFormat.quantity(milli: 1500, unit: "kg"), "1.5\u{00A0}kg")
     }
 
+    // PRD §7 matching, "price per 100 g, litre or piece"; design kit data.jsx shows "€ 0.91 / 100 g" for Calvé 350 g at € 3.19.
+    func testUnitPriceFromTheFilesSize() {
+        XCTAssertEqual(EuroFormat.unitPrice(cents: 319, amount: 350, unit: "gram"), "€\u{00A0}0.91 / 100 g")
+        XCTAssertEqual(EuroFormat.unitPrice(cents: 189, amount: 1000, unit: "gram"), "€\u{00A0}1.89 / kg")
+        XCTAssertEqual(EuroFormat.unitPrice(cents: 399, amount: 75, unit: "millilitre"), "€\u{00A0}53.20 / L")
+        XCTAssertEqual(EuroFormat.unitPrice(cents: 449, amount: 6, unit: "piece"), "€\u{00A0}0.75 / piece")
+        XCTAssertNil(EuroFormat.unitPrice(cents: 89, amount: 1, unit: "piece"), "one piece has no unit price of its own")
+        XCTAssertNil(EuroFormat.unitPrice(cents: 89, amount: nil, unit: nil), "no size, no unit price")
+    }
+
     // PRD P0-3: every price shows its age.
     func testPriceAgeWords() {
         let calendar = Calendar(identifier: .gregorian)

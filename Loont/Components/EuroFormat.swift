@@ -15,6 +15,21 @@ enum EuroFormat {
         cents % 100 == 0 ? "€\u{00A0}\(cents / 100)" : string(cents: cents)
     }
 
+    /// "€ 0.91 / 100 g", "€ 1.89 / kg", "€ 1.25 / L", "€ 0.45 / piece" (PRD §7 matching: price per 100 g, litre or piece),
+    /// from the price and the package size in the file's base unit. A single piece has no unit price of its own.
+    static func unitPrice(cents: Int, amount: Double?, unit: String?) -> String? {
+        guard let amount, amount > 0, let unit else { return nil }
+        let per: (base: Double, label: String)
+        switch unit {
+        case "gram": per = amount >= 1000 ? (1000, "kg") : (100, "100 g")
+        case "millilitre": per = (1000, "L")
+        case "piece" where amount > 1: per = (1, "piece")
+        default: return nil
+        }
+        let perCents = Int((Double(cents) * per.base / amount).rounded(.toNearestOrAwayFromZero))
+        return "\(string(cents: perCents)) / \(per.label)"
+    }
+
     /// "1.9 km", one decimal; under 100 m shows "0.1 km".
     static func kilometres(meters: Int) -> String {
         let km = max(0.1, Double(meters) / 1000)

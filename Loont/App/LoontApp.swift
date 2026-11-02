@@ -50,9 +50,17 @@ struct RootView: View {
         .fullScreenCover(isPresented: Binding(get: { !settings.setupComplete }, set: { _ in })) {
             SetupScreen()
         }
-        .task { await app.refreshStores() }
+        .task {
+            await app.refreshCatalogue()
+            await app.refreshStores()
+        }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { Task { await app.refreshStores() } }
+            if phase == .active {
+                Task {
+                    await app.refreshCatalogue()
+                    await app.refreshStores()
+                }
+            }
         }
         .onChange(of: settings.setupComplete) { _, complete in
             if complete { Task { await app.refreshStores(force: true) } }

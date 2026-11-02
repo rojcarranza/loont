@@ -52,7 +52,8 @@ final class AppModel {
             }
         }
 
-        catalogue = CatalogueManager(directory: directory, seedURL: Bundle.main.url(forResource: "seed", withExtension: "json"))
+        // Fixtures never download, whatever the build's settings file says.
+        catalogue = CatalogueManager(directory: directory, seedURL: Bundle.main.url(forResource: "seed", withExtension: "json"), remote: fixtures ? nil : CatalogueRemote.from(.main))
         if fixtures {
             switch options.scenario {
             case .stale:
@@ -92,6 +93,12 @@ final class AppModel {
             settings.homeCoordinate = nil
             settings.leaveFrom = .current
         }
+    }
+
+    /// Checks the storage for a newer price file on launch and whenever the app comes to the foreground.
+    func refreshCatalogue() async {
+        guard catalogue.remote != nil else { return }
+        await catalogue.fetchNow()
     }
 
     /// Looks up stores after set-up and whenever the app comes to the foreground.

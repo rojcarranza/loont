@@ -1,0 +1,9 @@
+// Build settings for the Loont app target. A development build downloads the
+// daily price file when Config/Catalogue.xcconfig names the storage address and
+// read key; git ignores that file (TECH-SPEC sections 6 and 8 in loont-backend).
+// Copy Config/Catalogue.example.xcconfig to make it. Without it the app uses
+// the bundled development seed.
+LOONT_CATALOGUE_MANIFEST_URL =
+LOONT_CATALOGUE_KEY =
+
+#include? "Catalogue.xcconfig"

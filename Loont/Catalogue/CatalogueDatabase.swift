@@ -1,5 +1,6 @@
 // Plain SQLite through the system library (TECH-RESEARCH §4: no GRDB). The
-// reader opens the catalogue read-only; the writer builds one from a seed.
+// reader opens price file format 2 read-only; the writer builds one from the
+// development seed with the same tables.
 import Foundation
 import LoontDecision
 import SQLite3
@@ -23,16 +24,70 @@ nonisolated final class CatalogueDatabase: @unchecked Sendable {
     private let lock = NSLock()
     private static let transient = unsafeBitCast(-1, to: sqlite3_destructor_type.self)
 
-    static let schemaVersion = 1
+    /// The newest price file format this app reads; a manifest whose `min_reader_schema` is higher is refused.
+    static let schemaVersion = 2
 
+    /// loont-backend's contract/schema.sql at the version the app takes the engine from; `ContractTests` checks they agree.
     static let schema = """
-    CREATE TABLE IF NOT EXISTS manifest(key TEXT PRIMARY KEY, value TEXT NOT NULL);
-    CREATE TABLE IF NOT EXISTS chains(id TEXT PRIMARY KEY, name TEXT NOT NULL, aliases TEXT NOT NULL, sells_online INTEGER NOT NULL, shop_url TEXT, search_url TEXT, online_note TEXT, fetched_at INTEGER);
-    CREATE TABLE IF NOT EXISTS product_groups(id TEXT PRIMARY KEY, name TEXT NOT NULL, hint TEXT, unit TEXT NOT NULL, step_milli INTEGER NOT NULL, default_milli INTEGER NOT NULL, category TEXT NOT NULL, brand TEXT, search_text TEXT NOT NULL, sort INTEGER NOT NULL);
-    CREATE TABLE IF NOT EXISTS products(id TEXT PRIMARY KEY, chain_id TEXT NOT NULL, group_id TEXT NOT NULL, name TEXT NOT NULL, brand TEXT, size_text TEXT, unit_price_text TEXT, price_cents INTEGER NOT NULL, tier TEXT NOT NULL, product_url TEXT, available_online INTEGER NOT NULL);
-    CREATE INDEX IF NOT EXISTS products_by_group ON products(group_id, chain_id);
-    CREATE INDEX IF NOT EXISTS groups_by_search ON product_groups(search_text);
+    CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+    CREATE TABLE chain (
+        id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        aliases TEXT NOT NULL DEFAULT '',
+        fetched_at TEXT,
+        status TEXT NOT NULL,
+        product_count INTEGER NOT NULL,
+        sells_online INTEGER NOT NULL DEFAULT 0,
+        shop_url TEXT,
+        search_url TEXT,
+        online_note TEXT
+    );
+    CREATE TABLE product_group (
+        id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        hint TEXT,
+        unit TEXT NOT NULL,
+        step_milli INTEGER NOT NULL,
+        default_milli INTEGER NOT NULL,
+        category TEXT NOT NULL,
+        brand TEXT,
+        search_text TEXT NOT NULL,
+        sort INTEGER NOT NULL
+    );
+    CREATE TABLE product (
+        id TEXT PRIMARY KEY,
+        chain_id TEXT NOT NULL REFERENCES chain(id),
+        group_id TEXT NOT NULL REFERENCES product_group(id),
+        source_id TEXT NOT NULL,
+        name TEXT NOT NULL,
+        brand TEXT,
+        ean TEXT,
+        size_text TEXT NOT NULL,
+        size_amount REAL,
+        size_unit TEXT,
+        price_cents INTEGER NOT NULL,
+        unit_price_cents INTEGER,
+        tier TEXT NOT NULL,
+        product_url TEXT,
+        available_online INTEGER NOT NULL DEFAULT 0,
+        is_representative INTEGER NOT NULL DEFAULT 0,
+        UNIQUE (chain_id, source_id)
+    );
+    CREATE INDEX product_group_chain ON product (group_id, chain_id);
     """
+
+    /// Dates are UTC ISO text to the second, "2026-11-02T05:00:00Z".
+    static func date(_ text: String) -> Date? {
+        let f = ISO8601DateFormatter()
+        f.formatOptions = [.withInternetDateTime]
+        return f.date(from: text)
+    }
+
+    static func text(_ date: Date) -> String {
+        let f = ISO8601DateFormatter()
+        f.formatOptions = [.withInternetDateTime]
+        return f.string(from: date)
+    }
 
     init(path: String, readOnly: Bool) throws {
         var pointer: OpaquePointer?
@@ -64,6 +119,7 @@ nonisolated final class CatalogueDatabase: @unchecked Sendable {
     enum Value {
         case text(String?)
         case int(Int?)
+        case double(Double?)
     }
 
     struct Row {
@@ -76,8 +132,11 @@ nonisolated final class CatalogueDatabase: @unchecked Sendable {
         func int(_ index: Int32) -> Int? {
             sqlite3_column_type(statement, index) == SQLITE_NULL ? nil : Int(sqlite3_column_int64(statement, index))
         }
+        func double(_ index: Int32) -> Double? {
+            sqlite3_column_type(statement, index) == SQLITE_NULL ? nil : sqlite3_column_double(statement, index)
+        }
         func bool(_ index: Int32) -> Bool { (int(index) ?? 0) != 0 }
-        func date(_ index: Int32) -> Date? { int(index).map { Date(timeIntervalSince1970: TimeInterval($0)) } }
+        func date(_ index: Int32) -> Date? { text(index).flatMap(CatalogueDatabase.date) }
     }
 
     func query<T>(_ sql: String, _ values: [Value] = [], _ map: (Row) -> T) throws -> [T] {
@@ -113,7 +172,8 @@ nonisolated final class CatalogueDatabase: @unchecked Sendable {
             switch value {
             case .text(let text?): code = sqlite3_bind_text(statement, index, text, -1, CatalogueDatabase.transient)
             case .int(let int?): code = sqlite3_bind_int64(statement, index, Int64(int))
-            case .text(nil), .int(nil): code = sqlite3_bind_null(statement, index)
+            case .double(let double?): code = sqlite3_bind_double(statement, index, double)
+            case .text(nil), .int(nil), .double(nil): code = sqlite3_bind_null(statement, index)
             }
             guard code == SQLITE_OK else { throw Failure.step(String(cString: sqlite3_errmsg(handle))) }
         }
@@ -121,23 +181,24 @@ nonisolated final class CatalogueDatabase: @unchecked Sendable {
 
     // MARK: Typed reads
 
-    func manifest() throws -> [String: String] {
+    func meta() throws -> [String: String] {
         var result: [String: String] = [:]
-        for (key, value) in try query("SELECT key, value FROM manifest", []) { ($0.text(0) ?? "", $0.text(1) ?? "") } {
+        for (key, value) in try query("SELECT key, value FROM meta", []) { ($0.text(0) ?? "", $0.text(1) ?? "") } {
             result[key] = value
         }
         return result
     }
 
     func info() throws -> CatalogueInfo? {
-        let manifest = try manifest()
-        guard let version = manifest["catalogue_version"], let generated = manifest["generated_at"].flatMap({ TimeInterval($0) }) else { return nil }
-        return CatalogueInfo(version: version, generatedAt: Date(timeIntervalSince1970: generated), source: manifest["source"] ?? "", schemaVersion: Int(manifest["schema_version"] ?? "") ?? 0)
+        let meta = try meta()
+        guard let version = meta["catalogue_version"], let generated = meta["generated_at"].flatMap(CatalogueDatabase.date) else { return nil }
+        return CatalogueInfo(version: version, generatedAt: generated, source: meta["source"] ?? "", schemaVersion: Int(meta["schema_version"] ?? "") ?? 0)
     }
 
+    /// A chain the source had no rows for is "missing" and has no prices, whatever its date says.
     func chains() throws -> [Chain] {
-        try query("SELECT id, name, aliases, sells_online, shop_url, search_url, online_note, fetched_at FROM chains ORDER BY name", []) { row in
-            Chain(id: row.text(0) ?? "", name: row.text(1) ?? "", aliases: (row.text(2) ?? "").split(separator: "|").map(String.init), sellsOnline: row.bool(3), shopURL: row.text(4), searchURL: row.text(5), onlineNote: row.text(6), fetchedAt: row.date(7))
+        try query("SELECT id, name, aliases, sells_online, shop_url, search_url, online_note, fetched_at, status FROM chain ORDER BY name", []) { row in
+            Chain(id: row.text(0) ?? "", name: row.text(1) ?? "", aliases: (row.text(2) ?? "").split(separator: "|").map(String.init), sellsOnline: row.bool(3), shopURL: row.text(4), searchURL: row.text(5), onlineNote: row.text(6), fetchedAt: row.text(8) == "missing" ? nil : row.date(7))
         }
     }
 
@@ -151,39 +212,41 @@ nonisolated final class CatalogueDatabase: @unchecked Sendable {
     func searchGroups(_ text: String, limit: Int = 30) throws -> [ProductGroup] {
         let words = CatalogueDatabase.normalise(text).split(separator: " ").map(String.init).filter { !$0.isEmpty }
         guard !words.isEmpty else {
-            return try query("SELECT \(CatalogueDatabase.groupColumns) FROM product_groups ORDER BY sort LIMIT ?", [.int(limit)], CatalogueDatabase.group)
+            return try query("SELECT \(CatalogueDatabase.groupColumns) FROM product_group ORDER BY sort LIMIT ?", [.int(limit)], CatalogueDatabase.group)
         }
         let clause = words.map { _ in "search_text LIKE ?" }.joined(separator: " AND ")
         let values = words.map { Value.text("%\($0)%") } + [.int(limit)]
-        return try query("SELECT \(CatalogueDatabase.groupColumns) FROM product_groups WHERE \(clause) ORDER BY sort LIMIT ?", values, CatalogueDatabase.group)
+        return try query("SELECT \(CatalogueDatabase.groupColumns) FROM product_group WHERE \(clause) ORDER BY sort LIMIT ?", values, CatalogueDatabase.group)
     }
 
     func group(id: String) throws -> ProductGroup? {
-        try query("SELECT \(CatalogueDatabase.groupColumns) FROM product_groups WHERE id = ?", [.text(id)], CatalogueDatabase.group).first
+        try query("SELECT \(CatalogueDatabase.groupColumns) FROM product_group WHERE id = ?", [.text(id)], CatalogueDatabase.group).first
     }
 
     func allGroups() throws -> [ProductGroup] {
-        try query("SELECT \(CatalogueDatabase.groupColumns) FROM product_groups ORDER BY sort", [], CatalogueDatabase.group)
+        try query("SELECT \(CatalogueDatabase.groupColumns) FROM product_group ORDER BY sort", [], CatalogueDatabase.group)
     }
 
-    private static let productColumns = "id, chain_id, group_id, name, brand, size_text, unit_price_text, price_cents, tier, product_url, available_online"
+    private static let productColumns = "id, chain_id, group_id, name, brand, size_text, size_amount, size_unit, price_cents, tier, product_url, available_online"
 
     private static func product(from row: Row) -> Product {
-        Product(id: row.text(0) ?? "", chainID: row.text(1) ?? "", groupID: row.text(2) ?? "", name: row.text(3) ?? "", brand: row.text(4), sizeText: row.text(5), unitPriceText: row.text(6), priceCents: row.int(7) ?? 0, tier: MatchTier(rawValue: row.text(8) ?? "") ?? .categoryGeneric, productURL: row.text(9), availableOnline: row.bool(10))
+        Product(id: row.text(0) ?? "", chainID: row.text(1) ?? "", groupID: row.text(2) ?? "", name: row.text(3) ?? "", brand: row.text(4), sizeText: row.text(5), sizeAmount: row.double(6), sizeUnit: row.text(7), priceCents: row.int(8) ?? 0, tier: MatchTier(rawValue: row.text(9) ?? "") ?? .categoryGeneric, productURL: row.text(10), availableOnline: row.bool(11))
     }
 
+    // The verdict prices each chain's representative product for a group (TECH-SPEC section 5).
+
     func products(groupID: String) throws -> [Product] {
-        try query("SELECT \(CatalogueDatabase.productColumns) FROM products WHERE group_id = ? ORDER BY chain_id", [.text(groupID)], CatalogueDatabase.product)
+        try query("SELECT \(CatalogueDatabase.productColumns) FROM product WHERE group_id = ? AND is_representative = 1 ORDER BY chain_id", [.text(groupID)], CatalogueDatabase.product)
     }
 
     func products(groupIDs: [String]) throws -> [Product] {
         guard !groupIDs.isEmpty else { return [] }
         let marks = groupIDs.map { _ in "?" }.joined(separator: ",")
-        return try query("SELECT \(CatalogueDatabase.productColumns) FROM products WHERE group_id IN (\(marks)) ORDER BY group_id, chain_id", groupIDs.map { Value.text($0) }, CatalogueDatabase.product)
+        return try query("SELECT \(CatalogueDatabase.productColumns) FROM product WHERE group_id IN (\(marks)) AND is_representative = 1 ORDER BY group_id, chain_id", groupIDs.map { Value.text($0) }, CatalogueDatabase.product)
     }
 
     func allProducts() throws -> [Product] {
-        try query("SELECT \(CatalogueDatabase.productColumns) FROM products ORDER BY group_id, chain_id", [], CatalogueDatabase.product)
+        try query("SELECT \(CatalogueDatabase.productColumns) FROM product WHERE is_representative = 1 ORDER BY group_id, chain_id", [], CatalogueDatabase.product)
     }
 
     /// Lowercase, no accents, single spaces: the form `search_text` is stored in.

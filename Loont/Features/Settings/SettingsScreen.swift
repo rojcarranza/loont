@@ -215,6 +215,10 @@ struct AboutScreen: View {
                     ListRow(title: Text("No prices yet"), subtitle: Text("Fetch once to install the catalogue."), chevron: false)
                 }
             }
+            if let error = catalogue.lastError {
+                NoticeCard(tone: .offline, title: "Could not fetch prices", message: Text(error))
+                    .accessibilityIdentifier("fetch-error")
+            }
             if case .ready(let info) = catalogue.state, !info.source.isEmpty {
                 NoticeCard(tone: .info, title: "Development sample", message: Text(info.source))
             }

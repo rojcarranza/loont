@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Writes Loont/Resources/DevCatalogue/seed.json: a made-up but plausible
-development catalogue in the shape the pipeline will publish. Prices are
+development catalogue with the fields of price file format 2. Prices are
 sample data (PRD §5: Checkjebon data never ships). Deterministic.
 
 Usage: python3 Tools/make-dev-seed.py > Loont/Resources/DevCatalogue/seed.json
@@ -91,14 +91,15 @@ g("prosecco-750ml", "Prosecco 750 ml", "Prosecco", "×", 1000, 1000, "Specialty"
 
 def euro(c): return "€ %d.%02d" % (c // 100, c % 100)
 
-def unit_price(cents, grams, size):
+def size_unit(grams, size):
+    """The base unit the pipeline reduces a size to; the seed's "grams" are millilitres for drinks."""
     if not grams: return None
-    if "L" in (size or "") or "ml" in (size or ""):
-        per = cents * 1000 / grams
-        return "€ %.2f / L" % (per / 100)
-    if grams >= 1000:
-        return "€ %.2f / kg" % (cents * 1000 / grams / 100)
-    return "€ %.2f / 100 g" % (cents * 100 / grams / 100)
+    return "millilitre" if "L" in (size or "") or "ml" in (size or "") else "gram"
+
+def unit_price_cents(cents, grams):
+    """Per 100 g or per 100 ml, rounded half up, as the pipeline writes unit_price_cents."""
+    if not grams: return None
+    return int(cents * 100 / grams + 0.5)
 
 # Stories the wireframes tell, kept exactly.
 FIXED = {
@@ -143,7 +144,8 @@ for grp in G:
         url = None
         if ch["search_url"] and ch["sells_online"]:
             url = ch["search_url"].replace("{q}", (grp["hint"] or grp["name"]).replace(" ", "%20"))
-        products.append(dict(chain=ch["id"], group=grp["id"], name=name, brand=brand, size=grp["size"], unit_price=unit_price(cents, grp["grams"], grp["size"]),
+        products.append(dict(chain=ch["id"], group=grp["id"], name=name, brand=brand, size=grp["size"],
+                             size_amount=grp["grams"], size_unit=size_unit(grp["grams"], grp["size"]), unit_price_cents=unit_price_cents(cents, grp["grams"]),
                              price_cents=cents, tier=tier, url=url, online=ch["sells_online"] and key not in NOT_ONLINE))
 
 seed = dict(

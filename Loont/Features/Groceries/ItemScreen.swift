@@ -103,7 +103,7 @@ struct ItemScreen: View {
                         .monospacedDigit()
                         .strikethrough(excluded)
                         .foregroundStyle(LoontColor.textStrong)
-                    if let unit = product.unitPriceText {
+                    if let unit = EuroFormat.unitPrice(cents: product.priceCents, amount: product.sizeAmount, unit: product.sizeUnit) {
                         Text(unit).loontText(.footnote).foregroundStyle(LoontColor.textMuted)
                     }
                 }

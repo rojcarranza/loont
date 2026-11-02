@@ -32,6 +32,9 @@
 		4C0000000000000000000031 /* Loont.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Loont.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		4C0000000000000000000041 /* LoontTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LoontTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		4C0000000000000000000051 /* LoontUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LoontUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		4C0000000000000000000071 /* Loont.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Loont.xcconfig; sourceTree = "<group>"; };
+		4C0000000000000000000072 /* Catalogue.example.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Catalogue.example.xcconfig; sourceTree = "<group>"; };
+		4C0000000000000000000073 /* Loont-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Loont-Info.plist"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -85,8 +88,19 @@
 				4C0000000000000000000010 /* Loont */,
 				4C0000000000000000000011 /* LoontTests */,
 				4C0000000000000000000012 /* LoontUITests */,
+				4C0000000000000000000070 /* Config */,
 				4C0000000000000000000003 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		4C0000000000000000000070 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				4C0000000000000000000071 /* Loont.xcconfig */,
+				4C0000000000000000000072 /* Catalogue.example.xcconfig */,
+				4C0000000000000000000073 /* Loont-Info.plist */,
+			);
+			path = Config;
 			sourceTree = "<group>";
 		};
 		4C0000000000000000000003 /* Products */ = {
@@ -132,6 +146,7 @@
 				4C0000000000000000000042 /* Sources */,
 				4C0000000000000000000043 /* Frameworks */,
 				4C0000000000000000000044 /* Resources */,
+				4C0000000000000000000074 /* Copy the backend contract */,
 			);
 			buildRules = (
 			);
@@ -205,7 +220,7 @@
 			mainGroup = 4C0000000000000000000002;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				4C0000000000000000000020 /* XCLocalSwiftPackageReference "Packages/LoontDecision" */,
+				4C0000000000000000000020 /* XCRemoteSwiftPackageReference "loont-backend" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 4C0000000000000000000003 /* Products */;
@@ -242,6 +257,24 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		4C0000000000000000000074 /* Copy the backend contract */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Copy the backend contract";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# ContractTests read loont-backend's contract/ at the version this build checked out (TECH-SPEC section 11).\ncontract=\"${BUILD_DIR%/Build/*}/SourcePackages/checkouts/loont-backend/contract\"\ndestination=\"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/BackendContract\"\nrm -rf \"$destination\"\nmkdir -p \"$destination\"\ncp \"$contract/schema.sql\" \"$contract/manifest.schema.json\" \"$destination/\"\ncp -R \"$contract/sample\" \"$destination/sample\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		4C0000000000000000000032 /* Sources */ = {
@@ -407,6 +440,7 @@
 		};
 		4C0000000000000000000036 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4C0000000000000000000071 /* Loont.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -414,6 +448,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/Loont-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Loont;
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Loont uses your location only to find supermarkets near you. It stays on your device.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -441,6 +476,7 @@
 		};
 		4C0000000000000000000037 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4C0000000000000000000071 /* Loont.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -448,6 +484,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/Loont-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Loont;
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Loont uses your location only to find supermarkets near you. It stays on your device.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -479,6 +516,7 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 0.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.rojcarranza.loont.tests;
@@ -498,6 +536,7 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 0.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.rojcarranza.loont.tests;
@@ -588,20 +627,26 @@
 		};
 /* End XCConfigurationList section */
 
-/* Begin XCLocalSwiftPackageReference section */
-		4C0000000000000000000020 /* XCLocalSwiftPackageReference "Packages/LoontDecision" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = Packages/LoontDecision;
+/* Begin XCRemoteSwiftPackageReference section */
+		4C0000000000000000000020 /* XCRemoteSwiftPackageReference "loont-backend" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/rojcarranza/loont-backend.git";
+			requirement = {
+				kind = exactVersion;
+				version = 0.1.0;
+			};
 		};
-/* End XCLocalSwiftPackageReference section */
+/* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
 		4C0000000000000000000021 /* LoontDecision */ = {
 			isa = XCSwiftPackageProductDependency;
+			package = 4C0000000000000000000020 /* XCRemoteSwiftPackageReference "loont-backend" */;
 			productName = LoontDecision;
 		};
 		4C0000000000000000000022 /* LoontDecision */ = {
 			isa = XCSwiftPackageProductDependency;
+			package = 4C0000000000000000000020 /* XCRemoteSwiftPackageReference "loont-backend" */;
 			productName = LoontDecision;
 		};
 /* End XCSwiftPackageProductDependency section */

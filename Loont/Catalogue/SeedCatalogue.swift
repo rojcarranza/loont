@@ -1,6 +1,6 @@
-// A development catalogue from a JSON seed, written into the same SQLite shape
-// the pipeline will publish. Sample prices only: Checkjebon data never ships
-// (PRD §5), so the bundled seed is made-up but plausible development data.
+// A development catalogue from a JSON seed, written as price file format 2,
+// the shape the pipeline publishes. Sample prices only: Checkjebon data never
+// ships (PRD §5), so the bundled seed is made-up but plausible development data.
 import Foundation
 import LoontDecision
 
@@ -49,7 +49,11 @@ nonisolated struct SeedCatalogue: Decodable, Sendable {
         var name: String
         var brand: String?
         var size: String?
-        var unitPrice: String?
+        /// Grams, millilitres or pieces, as the pipeline reduces a size.
+        var sizeAmount: Double?
+        var sizeUnit: String?
+        /// Per 100 g, per 100 ml or per piece.
+        var unitPriceCents: Int?
         var priceCents: Int
         var tier: String
         var url: String?
@@ -57,7 +61,9 @@ nonisolated struct SeedCatalogue: Decodable, Sendable {
 
         enum CodingKeys: String, CodingKey {
             case chain, group, name, brand, size, tier, url, online
-            case unitPrice = "unit_price"
+            case sizeAmount = "size_amount"
+            case sizeUnit = "size_unit"
+            case unitPriceCents = "unit_price_cents"
             case priceCents = "price_cents"
         }
     }
@@ -92,14 +98,15 @@ nonisolated struct SeedCatalogue: Decodable, Sendable {
         try db.execute(CatalogueDatabase.schema)
         try db.execute("BEGIN")
         let generated = SeedCatalogue.fetchTime(on: now)
-        let manifest: [(String, String)] = [
+        let meta: [(String, String)] = [
             ("schema_version", "\(CatalogueDatabase.schemaVersion)"),
             ("catalogue_version", catalogueVersion),
-            ("generated_at", "\(Int(generated.timeIntervalSince1970))"),
+            ("generated_at", CatalogueDatabase.text(generated)),
             ("source", source),
+            ("licensed", "false"),
         ]
-        for (key, value) in manifest {
-            try db.run("INSERT OR REPLACE INTO manifest(key, value) VALUES(?, ?)", [.text(key), .text(value)])
+        for (key, value) in meta {
+            try db.run("INSERT OR REPLACE INTO meta(key, value) VALUES(?, ?)", [.text(key), .text(value)])
         }
         for chain in chains {
             let fetchedAt: Date?
@@ -108,20 +115,25 @@ nonisolated struct SeedCatalogue: Decodable, Sendable {
             } else {
                 fetchedAt = chain.fetched == "none" ? nil : generated
             }
-            try db.run("INSERT INTO chains(id, name, aliases, sells_online, shop_url, search_url, online_note, fetched_at) VALUES(?,?,?,?,?,?,?,?)", [
-                .text(chain.id), .text(chain.name), .text(chain.aliases.joined(separator: "|")), .int(chain.sellsOnline ? 1 : 0),
-                .text(chain.shopURL), .text(chain.searchURL), .text(chain.onlineNote), .int(fetchedAt.map { Int($0.timeIntervalSince1970) }),
+            let count = products.filter { $0.chain == chain.id }.count
+            try db.run("INSERT INTO chain(id, name, aliases, fetched_at, status, product_count, sells_online, shop_url, search_url, online_note) VALUES(?,?,?,?,?,?,?,?,?,?)", [
+                .text(chain.id), .text(chain.name), .text(chain.aliases.joined(separator: "|")), .text(fetchedAt.map(CatalogueDatabase.text)),
+                .text(fetchedAt == nil ? "missing" : "fresh"), .int(count), .int(chain.sellsOnline ? 1 : 0),
+                .text(chain.shopURL), .text(chain.searchURL), .text(chain.onlineNote),
             ])
         }
         for (index, group) in groups.enumerated() {
             let searchText = CatalogueDatabase.normalise([group.name, group.hint ?? "", group.search, group.brand ?? ""].joined(separator: " "))
-            try db.run("INSERT INTO product_groups(id, name, hint, unit, step_milli, default_milli, category, brand, search_text, sort) VALUES(?,?,?,?,?,?,?,?,?,?)", [
+            try db.run("INSERT INTO product_group(id, name, hint, unit, step_milli, default_milli, category, brand, search_text, sort) VALUES(?,?,?,?,?,?,?,?,?,?)", [
                 .text(group.id), .text(group.name), .text(group.hint), .text(group.unit), .int(group.stepMilli), .int(group.defaultMilli), .text(group.category), .text(group.brand), .text(searchText), .int(index),
             ])
         }
+        // The seed has one product per chain per group, so each is its chain's representative and its source id is the group's.
         for product in products {
-            try db.run("INSERT INTO products(id, chain_id, group_id, name, brand, size_text, unit_price_text, price_cents, tier, product_url, available_online) VALUES(?,?,?,?,?,?,?,?,?,?,?)", [
-                .text("\(product.chain):\(product.group)"), .text(product.chain), .text(product.group), .text(product.name), .text(product.brand), .text(product.size), .text(product.unitPrice), .int(product.priceCents), .text(product.tier), .text(product.url), .int(product.online ? 1 : 0),
+            try db.run("INSERT INTO product(id, chain_id, group_id, source_id, name, brand, size_text, size_amount, size_unit, price_cents, unit_price_cents, tier, product_url, available_online, is_representative) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,1)", [
+                .text("\(product.chain):\(product.group)"), .text(product.chain), .text(product.group), .text(product.group), .text(product.name), .text(product.brand),
+                .text(product.size ?? ""), .double(product.sizeAmount), .text(product.sizeUnit), .int(product.priceCents), .int(product.unitPriceCents),
+                .text(product.tier), .text(product.url), .int(product.online ? 1 : 0),
             ])
         }
         try db.execute("COMMIT")
