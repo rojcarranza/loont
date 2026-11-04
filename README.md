@@ -123,3 +123,18 @@ step of `LoontTests` copies `schema.sql`, `manifest.schema.json` and `sample/`
 from the resolved package into the test bundle, and `ContractTests` checks
 that the app reads the sample file and that the development seed writes the
 same tables and columns as `schema.sql`.
+
+## Pushing with no-mistakes
+
+Pushes go through the [no-mistakes](https://github.com/kunchenguid/no-mistakes)
+gate, never straight to `origin`. Once per clone:
+
+```sh
+no-mistakes init
+git config core.hooksPath .githooks
+```
+
+Then push with `git push no-mistakes <branch>`. `.githooks/pre-push` refuses a
+push to any other remote. `.no-mistakes.yaml` runs the `LoontTests` unit tests
+on iPhone 18 Pro and the PR-Agent review gate (it needs
+`~/.no-mistakes/review-gate` from the dotfiles); GitHub runs nothing.
