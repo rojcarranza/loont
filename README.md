@@ -45,17 +45,24 @@ Open `Loont.xcodeproj` and run the `Loont` scheme, or from the command line:
 
 ```sh
 xcodebuild -project Loont.xcodeproj -scheme Loont \
-  -destination 'platform=iOS Simulator,name=iPhone 17' build
+  -destination 'platform=iOS Simulator,name=iPhone 18 Pro' build
 
 xcodebuild -project Loont.xcodeproj -scheme Loont \
-  -destination 'platform=iOS Simulator,name=iPhone 17' test
+  -destination 'platform=iOS Simulator,name=iPhone 18 Pro' test
 ```
 
 `-only-testing:LoontTests` runs the unit tests alone and
-`-only-testing:LoontUITests` the UI journeys alone. The UI tests save a
-picture of every screen they pass when the `LOONT_SCREENSHOT_DIR` environment
-variable names a folder (pass it to `xcodebuild` as
-`TEST_RUNNER_LOONT_SCREENSHOT_DIR=/some/folder`).
+`-only-testing:LoontUITests` the UI journeys alone. To capture screenshots of
+UI test screens, use `-resultBundlePath` and export them via `xcrun xcresulttool`:
+
+```sh
+xcodebuild ... -only-testing:LoontUITests test -resultBundlePath /path/to/ui.xcresult
+xcrun xcresulttool export attachments --path /path/to/ui.xcresult --output-path /path/to/ui-shots
+```
+
+Note: The `TEST_RUNNER_LOONT_SCREENSHOT_DIR` environment variable does not
+reliably capture screenshots in current simulator runs; use `xcresulttool`
+export instead (see above).
 
 The decision engine's golden cases run in `loont-backend` with `swift test`.
 
