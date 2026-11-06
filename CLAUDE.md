@@ -35,8 +35,8 @@ xcrun xcresulttool export attachments --path <folder>/ui.xcresult \
   --output-path <folder>/ui-shots
 ```
 
-Setting `TEST_RUNNER_LOONT_SCREENSHOT_DIR` (see `README.md`) did not write
-files in the simulator run checked on 6 Nov 2026, so use the export above.
+Setting `TEST_RUNNER_LOONT_SCREENSHOT_DIR` did not write files in the
+simulator run checked on 6 Nov 2026, so use the export above.
 
 The decision engine's golden cases run in `loont-backend` with `swift test`.
 
