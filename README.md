@@ -52,10 +52,8 @@ xcodebuild -project Loont.xcodeproj -scheme Loont \
 ```
 
 `-only-testing:LoontTests` runs the unit tests alone and
-`-only-testing:LoontUITests` the UI journeys alone. The UI tests save a
-picture of every screen they pass when the `LOONT_SCREENSHOT_DIR` environment
-variable names a folder (pass it to `xcodebuild` as
-`TEST_RUNNER_LOONT_SCREENSHOT_DIR=/some/folder`).
+`-only-testing:LoontUITests` the UI journeys alone. `CLAUDE.md` says how to
+keep the screenshots of a UI run as evidence.
 
 The decision engine's golden cases run in `loont-backend` with `swift test`.
 
