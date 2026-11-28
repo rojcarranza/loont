@@ -3,7 +3,9 @@
 no_ci: true
 allow_repo_commands: false
 commands:
-  # The test step first runs the size check's own tests, then the LoontTests unit tests.
+  # The size check's tests run here, not in lint: the baseline program counts
+  # every lint segment other than its own size and scan steps as the project's
+  # own linter, and loont has none.
   test: python3 -B Tools/test_baseline.py && xcodebuild -project Loont.xcodeproj -scheme Loont -destination 'platform=iOS Simulator,name=iPhone 18 Pro' -only-testing:LoontTests test
   # The lint step fails a code file over 1,000 lines unless .baseline-long-files
   # lists it; a listed file may shrink but never grow. Tools/baseline is this
