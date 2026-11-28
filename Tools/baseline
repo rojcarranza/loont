@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""The size check of the baseline program, copied into this project.
+
+The gate runs this copy so it works on any computer, with or without the
+baseline program installed. It keeps the program's command line
+(`baseline size [project]`), its output, its exit codes and its list file, so
+the copy and the program give the same answer on the same files. It copies
+baselinelib/size.py and the code file rules of baselinelib/project.py; change
+them here only to follow the program.
+
+No code file may pass 1,000 lines. A file over the limit when the list was
+written is on .baseline-long-files (path, tab, line count): it may shrink but
+never grow.
+
+Exit codes: 0 ok, 1 a new or grown file over the limit, 2 a usage error.
+Standard library only.
+"""
+import subprocess
+import sys
+from pathlib import Path
+
+SIZE_LIMIT = 1000
+LIST_FILE = ".baseline-long-files"
+
+CODE_EXTENSIONS = {
+    ".swift", ".go", ".py", ".ts", ".tsx", ".js", ".jsx", ".mjs", ".sh", ".bash", ".nix",
+    ".rs", ".kt", ".java", ".c", ".h", ".cc", ".cpp", ".m", ".rb",
+}
+# Dependency, build and bundle output never counts as project-written code.
+SKIPPED_PARTS = {"node_modules", "vendor", "dist", "build", "Pods", ".build", "DerivedData", "third_party"}
+SKIPPED_SUFFIXES = (".min.js", ".bundle.js", ".pb.go", ".generated.swift")
+
+USAGE = """baseline - this project's copy of the baseline size check
+
+usage: baseline size [project]
+
+project defaults to the current folder.
+exit codes: 0 ok, 1 a new or grown file over the limit, 2 a usage error
+"""
+
+
+class UsageError(Exception):
+    """A clear error the program reports with exit code 2."""
+
+
+def git(root, *args):
+    return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True)
+
+
+def project_root(path):
+    root = Path(path).resolve()
+    if not root.is_dir():
+        raise UsageError("not a folder: %s" % path)
+    top = git(root, "rev-parse", "--show-toplevel")
+    if top.returncode != 0 or Path(top.stdout.strip()).resolve() != root:
+        raise UsageError("not the top of a git working copy: %s" % root)
+    return root
+
+
+def files(root):
+    """Tracked files plus untracked files that are not ignored."""
+    result = git(root, "ls-files", "-z", "--cached", "--others", "--exclude-standard")
+    if result.returncode != 0:
+        raise UsageError("git ls-files failed: %s" % result.stderr.strip())
+    names = sorted(set(n for n in result.stdout.split("\0") if n))
+    return [n for n in names if (root / n).is_file()]
+
+
+def is_code(rel):
+    parts = Path(rel).parts
+    if any(p in SKIPPED_PARTS for p in parts) or rel.endswith(SKIPPED_SUFFIXES):
+        return False
+    return Path(rel).suffix in CODE_EXTENSIONS
+
+
+def line_count(path):
+    with open(path, "rb") as handle:
+        return sum(1 for _ in handle)
+
+
+def read_list(root):
+    path = root / LIST_FILE
+    text = path.read_text(errors="replace") if path.is_file() else ""
+    listed = {}
+    for line in text.splitlines():
+        if line.strip() and not line.startswith("#"):
+            rel, _, count = line.rpartition("\t")
+            if rel and count.strip().isdigit():
+                listed[rel] = int(count)
+    return listed
+
+
+def measure(root):
+    """Return (over, problems, notes): files over the limit, failures and shrink notes."""
+    listed = read_list(root)
+    over = {}
+    for rel in files(root):
+        if is_code(rel):
+            count = line_count(root / rel)
+            if count > SIZE_LIMIT:
+                over[rel] = count
+    problems, notes = [], []
+    for rel, count in sorted(over.items()):
+        if rel not in listed:
+            problems.append("%s has %d lines and is not on the list" % (rel, count))
+        elif count > listed[rel]:
+            problems.append("%s grew from %d to %d lines" % (rel, listed[rel], count))
+        elif count < listed[rel]:
+            notes.append("%s shrank from %d to %d lines; update the list" % (rel, listed[rel], count))
+    for rel in sorted(listed):
+        if rel not in over:
+            notes.append("%s is under the limit or gone; remove it from the list" % rel)
+    return over, problems, notes
+
+
+def main(argv):
+    if argv[:1] in (["help"], ["-h"], ["--help"]):
+        print(USAGE.rstrip())
+        return 0
+    if argv[:1] != ["size"] or len(argv) > 2 or any(a.startswith("-") for a in argv[1:]):
+        print("error: this copy runs only: baseline size [project]")
+        print(USAGE.rstrip())
+        return 2
+    try:
+        root = project_root(argv[1] if len(argv) == 2 else ".")
+        over, problems, notes = measure(root)
+    except UsageError as error:
+        print("error: %s" % error)
+        return 2
+    except Exception as error:  # exit 1 means a new or grown file, so any other failure must end in 2
+        print("error: unexpected failure: %s: %s" % (type(error).__name__, error))
+        return 2
+    for line in problems:
+        print("fail: " + line)
+    for line in notes:
+        print("note: " + line)
+    print("size: %d files over %d lines, %d problems" % (len(over), SIZE_LIMIT, len(problems)))
+    if problems:
+        print("next: split the file; listed files may shrink but never grow")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

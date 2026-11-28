@@ -4,6 +4,10 @@ no_ci: true
 allow_repo_commands: false
 commands:
   test: xcodebuild -project Loont.xcodeproj -scheme Loont -destination 'platform=iOS Simulator,name=iPhone 18 Pro' -only-testing:LoontTests test
+  # The lint step tests the size check, then fails a code file over 1,000 lines
+  # unless .baseline-long-files lists it; a listed file may shrink but never grow.
+  # Tools/baseline is this project's copy of the baseline program's size check.
+  lint: python3 -B Tools/test_baseline.py && python3 -B Tools/baseline size .
 gates:
   - name: pr-agent-review
     after: review
