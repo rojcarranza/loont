@@ -133,6 +133,28 @@ git config core.hooksPath .githooks
 ```
 
 Then push with `git push no-mistakes <branch>`. `.githooks/pre-push` refuses a
-push to any other remote. `.no-mistakes.yaml` runs the `LoontTests` unit tests
-on iPhone 18 Pro and the PR-Agent review gate (it needs
+push to any other remote. `.no-mistakes.yaml` runs the size check's tests and
+the `LoontTests` unit tests on iPhone 18 Pro in the test step, the code file
+size limit below in the lint step, and the PR-Agent review gate (it needs
 `~/.no-mistakes/review-gate` from the dotfiles); GitHub runs nothing.
+The gate reads these commands from `main`, so a change to them applies to the
+pushes after it merges.
+
+### Code file size limit
+
+No code file may pass 1,000 lines. The gate's lint step runs:
+
+```sh
+python3 -B Tools/baseline size .
+```
+
+`Tools/baseline` is this project's copy of the size check of the baseline
+program, in Python with no added packages, so the gate needs only Python 3
+and git, not the baseline program. Its tests, `Tools/test_baseline.py`, run
+first in the test step. It counts the files git tracks plus new files git
+does not ignore, with the extensions it lists, and skips dependency, build
+and bundle output.
+A code file that was over the limit when the list was written is in
+`.baseline-long-files` (path, tab, line count): it may shrink but never grow.
+When a listed file shrinks, lower its count; when it is under the limit,
+remove its line. Split a file rather than add it to the list.
