@@ -1,0 +1,70 @@
+# Lint findings when each check was first listed: check, tab, path, tab, findings.
+# A count may shrink but not grow. A check named alone had no findings then.
+one-sentence
+one-sentence	AGENTS.md	4
+one-sentence	Loont/Resources/Fonts/README.md	2
+one-sentence	README.md	14
+one-sentence	docs/PRD.md	26
+one-sentence	docs/TECH-RESEARCH.md	66
+one-sentence	docs/ux/DESIGN.md	22
+one-sentence	docs/ux/design-system/INDEX.md	6
+one-sentence	docs/ux/design-system/README.md	34
+one-sentence	docs/ux/design-system/SKILL.md	1
+one-sentence	docs/ux/design-system/components/charts/SavingsBars.prompt.md	1
+one-sentence	docs/ux/design-system/components/charts/StoreBars.prompt.md	1
+one-sentence	docs/ux/design-system/components/charts/ThresholdMeter.prompt.md	1
+one-sentence	docs/ux/design-system/components/core/Button.prompt.md	1
+one-sentence	docs/ux/design-system/components/core/Icon.prompt.md	1
+one-sentence	docs/ux/design-system/components/core/Wordmark.prompt.md	1
+one-sentence	docs/ux/design-system/ui_kits/ios/README.md	3
+step:ruff
+step:ruff	Tools/make-dev-seed.py	13
+step:ruff	Tools/test_baseline.py	1
+step:swift-format
+step:swift-format	Loont/App/AppModel.swift	9
+step:swift-format	Loont/App/Fixtures.swift	15
+step:swift-format	Loont/App/LoontApp.swift	1
+step:swift-format	Loont/Catalogue/CatalogueDatabase.swift	82
+step:swift-format	Loont/Catalogue/CatalogueManager.swift	18
+step:swift-format	Loont/Catalogue/CatalogueTypes.swift	5
+step:swift-format	Loont/Catalogue/Gzip.swift	2
+step:swift-format	Loont/Catalogue/SeedCatalogue.swift	22
+step:swift-format	Loont/Components/Charts.swift	34
+step:swift-format	Loont/Components/Controls.swift	20
+step:swift-format	Loont/Components/EuroFormat.swift	3
+step:swift-format	Loont/Components/ListRow.swift	16
+step:swift-format	Loont/Components/LoontButton.swift	3
+step:swift-format	Loont/Components/Pill.swift	2
+step:swift-format	Loont/Components/VerdictComponents.swift	4
+step:swift-format	Loont/Features/Buy/BuyScreen.swift	39
+step:swift-format	Loont/Features/Groceries/GroceriesTab.swift	24
+step:swift-format	Loont/Features/Groceries/ItemScreen.swift	21
+step:swift-format	Loont/Features/Groceries/ListScreen.swift	30
+step:swift-format	Loont/Features/Insights/InsightsModel.swift	16
+step:swift-format	Loont/Features/Insights/InsightsScreen.swift	20
+step:swift-format	Loont/Features/Settings/SettingsScreen.swift	57
+step:swift-format	Loont/Features/Setup/SetupScreen.swift	16
+step:swift-format	Loont/Features/Verdict/CompareScreen.swift	31
+step:swift-format	Loont/Features/Verdict/VerdictBuilder.swift	30
+step:swift-format	Loont/Features/Verdict/VerdictScreen.swift	62
+step:swift-format	Loont/Models/ListStore.swift	6
+step:swift-format	Loont/Models/Models.swift	6
+step:swift-format	Loont/Models/Settings.swift	4
+step:swift-format	Loont/Stores/LocationProvider.swift	5
+step:swift-format	Loont/Stores/StoreDirectory.swift	16
+step:swift-format	Loont/Stores/StoreFinder.swift	16
+step:swift-format	Loont/Theme/Appearance.swift	6
+step:swift-format	Loont/Theme/LoontColor.swift	3
+step:swift-format	Loont/Theme/LoontFont.swift	2
+step:swift-format	Loont/Theme/LoontMetrics.swift	1
+step:swift-format	LoontTests/ContractTests.swift	40
+step:swift-format	LoontTests/LoontTests.swift	23
+step:swift-format	LoontUITests/LoontUITests.swift	22
+test-asserts
+test-asserts	LoontUITests/LoontUITests.swift	1
+test-process
+test-process	Tools/test_baseline.py	2
+test-retry
+test-sleep
+ui-structure
+ui-structure	LoontUITests/LoontUITests.swift	5

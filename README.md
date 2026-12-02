@@ -52,7 +52,7 @@ xcodebuild -project Loont.xcodeproj -scheme Loont \
 ```
 
 `-only-testing:LoontTests` runs the unit tests alone and
-`-only-testing:LoontUITests` the UI journeys alone. `CLAUDE.md` says how to
+`-only-testing:LoontUITests` the UI journeys alone. `AGENTS.md` says how to
 keep the screenshots of a UI run as evidence.
 
 The decision engine's golden cases run in `loont-backend` with `swift test`.
@@ -132,28 +132,28 @@ no-mistakes init
 git config core.hooksPath .githooks
 ```
 
-Then push with `git push no-mistakes <branch>`. `.githooks/pre-push` refuses a
-push to any other remote. `.no-mistakes.yaml` runs the size check's tests and
-the `LoontTests` unit tests on iPhone 18 Pro in the test step, the code file
-size limit below in the lint step, and the PR-Agent review gate (it needs
-`~/.no-mistakes/review-gate` from the dotfiles); GitHub runs nothing.
+Then push with `git push no-mistakes <branch>`.
+`.githooks/pre-push` hands over to the baseline program's shared hook, which refuses a push to any other remote.
+Before the push, run the quick check, `Tools/quick-check`: it compiles the Python tools and builds the app for the simulator.
+`.no-mistakes.yaml` runs no AI step, and GitHub runs nothing.
+Its lint step runs `baseline lint .`: swift-format and ruff as `.baseline/profile.json` names them, the code file size limit and the secret scan.
+Its `tests` entry runs `baseline tests` after the test step: only the tests a change reaches, or all of `LoontTests` on iPhone 18 Pro when the change touches shared setup.
+The nightly suite, all of `LoontTests` and `LoontUITests`, is named in `.baseline/profile.json`.
+Lint findings from when a check was first listed are in `.baseline-lint-known`: a file's count may shrink but not grow.
 The gate reads these commands from `main`, so a change to them applies to the
 pushes after it merges.
 
 ### Code file size limit
 
-No code file may pass 1,000 lines. The gate's lint step runs:
+No code file may pass 1,000 lines.
+The gate's lint step runs the baseline program's size check inside `baseline lint .`; on its own it is:
 
 ```sh
-python3 -B Tools/baseline size .
+baseline size .
 ```
 
-`Tools/baseline` is this project's copy of the size check of the baseline
-program, in Python with no added packages, so the gate needs only Python 3
-and git, not the baseline program. Its tests, `Tools/test_baseline.py`, run
-first in the test step. It counts the files git tracks plus new files git
-does not ignore, with the extensions it lists, and skips dependency, build
-and bundle output.
+It counts the files git tracks plus new files git does not ignore, with the extensions it lists, and skips dependency, build and bundle output.
+`Tools/baseline` and its tests, `Tools/test_baseline.py`, are this project's older copy of the same check; the gate no longer runs them.
 A code file that was over the limit when the list was written is in
 `.baseline-long-files` (path, tab, line count): it may shrink but never grow.
 When a listed file shrinks, lower its count; when it is under the limit,
