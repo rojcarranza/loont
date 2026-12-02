@@ -17,6 +17,7 @@ one-sentence	docs/ux/design-system/components/core/Button.prompt.md	1
 one-sentence	docs/ux/design-system/components/core/Icon.prompt.md	1
 one-sentence	docs/ux/design-system/components/core/Wordmark.prompt.md	1
 one-sentence	docs/ux/design-system/ui_kits/ios/README.md	3
+step:ruff
 step:swift-format
 test-asserts
 test-asserts	LoontUITests/LoontUITests.swift	1
