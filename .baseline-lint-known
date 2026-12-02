@@ -20,48 +20,6 @@ one-sentence	docs/ux/design-system/ui_kits/ios/README.md	3
 step:ruff
 step:ruff	Tools/make-dev-seed.py	13
 step:ruff	Tools/test_baseline.py	1
-step:swift-format
-step:swift-format	Loont/App/AppModel.swift	107
-step:swift-format	Loont/App/Fixtures.swift	109
-step:swift-format	Loont/App/LaunchOptions.swift	28
-step:swift-format	Loont/App/LoontApp.swift	134
-step:swift-format	Loont/Catalogue/CatalogueDatabase.swift	209
-step:swift-format	Loont/Catalogue/CatalogueManager.swift	228
-step:swift-format	Loont/Catalogue/CatalogueTypes.swift	72
-step:swift-format	Loont/Catalogue/Gzip.swift	31
-step:swift-format	Loont/Catalogue/SeedCatalogue.swift	135
-step:swift-format	Loont/Components/Charts.swift	228
-step:swift-format	Loont/Components/Controls.swift	190
-step:swift-format	Loont/Components/EuroFormat.swift	74
-step:swift-format	Loont/Components/GroupedSection.swift	62
-step:swift-format	Loont/Components/ListRow.swift	180
-step:swift-format	Loont/Components/LoontButton.swift	124
-step:swift-format	Loont/Components/Pill.swift	115
-step:swift-format	Loont/Components/VerdictComponents.swift	128
-step:swift-format	Loont/Features/Buy/BuyScreen.swift	243
-step:swift-format	Loont/Features/Groceries/GroceriesTab.swift	205
-step:swift-format	Loont/Features/Groceries/ItemScreen.swift	178
-step:swift-format	Loont/Features/Groceries/ListScreen.swift	213
-step:swift-format	Loont/Features/Insights/InsightsModel.swift	96
-step:swift-format	Loont/Features/Insights/InsightsScreen.swift	148
-step:swift-format	Loont/Features/Settings/SettingsScreen.swift	251
-step:swift-format	Loont/Features/Setup/SetupScreen.swift	85
-step:swift-format	Loont/Features/Verdict/CompareScreen.swift	144
-step:swift-format	Loont/Features/Verdict/VerdictBuilder.swift	213
-step:swift-format	Loont/Features/Verdict/VerdictScreen.swift	289
-step:swift-format	Loont/Models/ListStore.swift	149
-step:swift-format	Loont/Models/Models.swift	94
-step:swift-format	Loont/Models/Settings.swift	73
-step:swift-format	Loont/Stores/LocationProvider.swift	68
-step:swift-format	Loont/Stores/StoreDirectory.swift	133
-step:swift-format	Loont/Stores/StoreFinder.swift	96
-step:swift-format	Loont/Theme/Appearance.swift	43
-step:swift-format	Loont/Theme/LoontColor.swift	80
-step:swift-format	Loont/Theme/LoontFont.swift	90
-step:swift-format	Loont/Theme/LoontMetrics.swift	55
-step:swift-format	LoontTests/ContractTests.swift	260
-step:swift-format	LoontTests/LoontTests.swift	238
-step:swift-format	LoontUITests/LoontUITests.swift	290
 test-asserts
 test-asserts	LoontUITests/LoontUITests.swift	1
 test-process
