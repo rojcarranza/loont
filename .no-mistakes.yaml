@@ -3,14 +3,10 @@
 no_ci: true
 allow_repo_commands: false
 commands:
-  # The lint step fails a code file over 1,000 lines unless .baseline-long-files
-  # lists it; a listed file may shrink but never grow. Tools/baseline is this
-  # project's copy of the baseline program's size check.
+  # baseline lint runs every lint step of .baseline/profile.json, the size limit and the secret scan.
   lint: "baseline lint ."
 gates:
-  # The size check's tests run here, not in lint: the baseline program counts
-  # every lint segment other than its own size and scan steps as the project's
-  # own linter, and loont has none.
+  # Runs only the tests the change reaches; crew pushes skip the gate's test step, so this entry is the test run.
   - name: tests
     after: test
     command: "baseline tests"

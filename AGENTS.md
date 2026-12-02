@@ -3,6 +3,10 @@
 Loont is a native iOS app (Swift 6, iOS 17.0 target). Read `README.md` first
 for the layout, the launch arguments and the push rules.
 
+## Quick check
+Run `Tools/quick-check` before pushing: Python tools compile and the app builds for the simulator.
+Then push once through the gate.
+
 ## Build and test
 
 Use Xcode 27 and a simulator. The commands below use `iPhone 18 Pro`, the

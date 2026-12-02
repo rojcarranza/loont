@@ -1,13 +1,19 @@
 {
-  "languages": ["swift", "python"],
+  "languages": [
+    "swift",
+    "python"
+  ],
   "test_command": "xcodebuild -project Loont.xcodeproj -scheme Loont -destination 'platform=iOS Simulator,name=iPhone 18 Pro' -only-testing:LoontTests test",
   "lint_steps": {
-    "swift-format": "xcrun swift-format lint -s -r Loont LoontTests LoontUITests"
+    "swift-format": "xcrun swift-format lint -s -r Loont LoontTests LoontUITests",
+    "ruff": "ruff check Tools"
   },
   "quick_check": "Tools/quick-check",
   "test_picker": "baseline tests",
   "picker": {
-    "test_files": ["LoontTests/*Tests.swift"],
+    "test_files": [
+      "LoontTests/*Tests.swift"
+    ],
     "run": "xcodebuild -project Loont.xcodeproj -scheme Loont -destination 'platform=iOS Simulator,name=iPhone 18 Pro' {only} test",
     "run_all": "xcodebuild -project Loont.xcodeproj -scheme Loont -destination 'platform=iOS Simulator,name=iPhone 18 Pro' -only-testing:LoontTests test",
     "budget_seconds": 900
@@ -18,6 +24,10 @@
   "nightly_label": "none: UI journeys live in the LoontUITests target, which the nightly suite runs",
   "gate_command": "no-mistakes",
   "uses_secrets": false,
-  "rule_files": ["CLAUDE.md"],
-  "hooks": [".githooks/pre-push"]
+  "rule_files": [
+    "CLAUDE.md"
+  ],
+  "hooks": [
+    ".githooks/pre-push"
+  ]
 }
