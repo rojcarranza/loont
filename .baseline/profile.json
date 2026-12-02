@@ -8,6 +8,9 @@
     "swift-format": "xcrun swift-format lint -s -r Loont LoontTests LoontUITests",
     "ruff": "uvx ruff@0.17.6 check --no-cache --quiet --output-format concise Tools"
   },
+  "generated_folders": [
+    "docs/ux/design-system"
+  ],
   "quick_check": "Tools/quick-check",
   "test_picker": "baseline tests",
   "picker": {
