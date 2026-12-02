@@ -7,16 +7,6 @@ one-sentence	README.md	14
 one-sentence	docs/PRD.md	26
 one-sentence	docs/TECH-RESEARCH.md	66
 one-sentence	docs/ux/DESIGN.md	22
-one-sentence	docs/ux/design-system/INDEX.md	6
-one-sentence	docs/ux/design-system/README.md	34
-one-sentence	docs/ux/design-system/SKILL.md	1
-one-sentence	docs/ux/design-system/components/charts/SavingsBars.prompt.md	1
-one-sentence	docs/ux/design-system/components/charts/StoreBars.prompt.md	1
-one-sentence	docs/ux/design-system/components/charts/ThresholdMeter.prompt.md	1
-one-sentence	docs/ux/design-system/components/core/Button.prompt.md	1
-one-sentence	docs/ux/design-system/components/core/Icon.prompt.md	1
-one-sentence	docs/ux/design-system/components/core/Wordmark.prompt.md	1
-one-sentence	docs/ux/design-system/ui_kits/ios/README.md	3
 step:ruff
 step:ruff	Tools/make-dev-seed.py	13
 step:ruff	Tools/test_baseline.py	1
