@@ -6,7 +6,7 @@
   "test_command": "xcodebuild -project Loont.xcodeproj -scheme Loont -destination 'platform=iOS Simulator,name=iPhone 18 Pro' -only-testing:LoontTests test",
   "lint_steps": {
     "swift-format": "xcrun swift-format lint -s -r Loont LoontTests LoontUITests",
-    "ruff": "ruff check Tools"
+    "ruff": "uvx ruff@0.17.6 check --no-cache --quiet --output-format concise Tools"
   },
   "quick_check": "Tools/quick-check",
   "test_picker": "baseline tests",
