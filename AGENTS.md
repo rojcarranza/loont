@@ -39,6 +39,9 @@ xcrun xcresulttool export attachments --path <folder>/ui.xcresult \
   --output-path <folder>/ui-shots
 ```
 
+The UI tests also start the app with `OS_ACTIVITY_MODE=disable`, so the app writes no log during a journey: otherwise a busy xcodebuild stops reading the app's console and the app hangs mid-query (issue #10).
+Read a failed journey from its failure screenshot, screen recording and spindump.
+
 Setting `TEST_RUNNER_LOONT_SCREENSHOT_DIR` did not write files in the
 simulator run checked on 6 Nov 2026, so use the export above.
 

@@ -31,6 +31,12 @@ final class LoontUITests: XCTestCase {
     private func launch(_ arguments: [String]) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments = ["-UITestFixtures", "-ResetState"] + arguments
+        // xcodebuild starts the app with OS_ACTIVITY_DT_MODE, which copies every os_log line,
+        // XCTest's own query logging included, to a 1 KB console buffer that xcodebuild drains
+        // on its main thread. When that thread is busy, the app blocks mid-query and every
+        // query times out (issue #10). Any value of OS_ACTIVITY_DT_MODE keeps the copy on, so
+        // logging is switched off in the app under test instead.
+        app.launchEnvironment["OS_ACTIVITY_MODE"] = "disable"
         app.launch()
         self.app = app
         return app
