@@ -122,22 +122,20 @@ from the resolved package into the test bundle, and `ContractTests` checks
 that the app reads the sample file and that the development seed writes the
 same tables and columns as `schema.sql`.
 
-## Pushing with no-mistakes
+## Pushing through the gate
 
-Pushes go through the [no-mistakes](https://github.com/kunchenguid/no-mistakes)
-gate, never straight to `origin`. Once per clone:
+Pushes go through `baseline gate`, never straight to `origin`. Once per clone:
 
 ```sh
-no-mistakes init
 git config core.hooksPath .githooks
 ```
 
-Then push with `git push no-mistakes <branch>`.
+Then run `baseline gate`, and push with `git push origin <branch>`.
 `.githooks/pre-push` hands over to the baseline program's shared hook, which refuses a push to any other remote.
 Before the push, run the quick check, `Tools/quick-check`: it compiles the Python tools and builds the app for the simulator.
-`.no-mistakes.yaml` runs no AI step, and GitHub runs nothing.
+`baseline gate` runs no AI step, and GitHub runs nothing.
 Its lint step runs `baseline lint .`: swift-format and ruff as `.baseline/profile.json` names them, the code file size limit and the secret scan.
-Its `tests` entry runs `baseline tests` after the test step: only the tests a change reaches, or all of `LoontTests` on iPhone 18 Pro when the change touches shared setup.
+Its test entry runs `baseline tests`: only the tests a change reaches, or all of `LoontTests` on iPhone 18 Pro when the change touches shared setup.
 The nightly suite, all of `LoontTests` and `LoontUITests`, is named in `.baseline/profile.json`.
 Lint findings from when a check was first listed are in `.baseline-lint-known`: a file's count may shrink but not grow.
 The gate reads these commands from `main`, so a change to them applies to the
